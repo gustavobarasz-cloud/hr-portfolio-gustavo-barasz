@@ -1,0 +1,104 @@
+company,desk_id,lever,title,in_A,in_B,in_C
+Add-on,A032,Back office,Financial Managers,True,True,True
+Add-on,A033,Back office,Financial Managers,False,False,True
+Add-on,A050,Back office,Human Resources Specialists,True,True,True
+Add-on,A051,Back office,Human Resources Specialists,False,True,True
+Add-on,A052,Back office,Human Resources Specialists,False,False,True
+Add-on,A068,Back office,Training and Development Specialists,False,True,True
+Add-on,A069,Back office,Training and Development Specialists,False,True,True
+Add-on,A081,Back office,Accountants and Auditors,False,True,True
+Add-on,A082,Back office,Accountants and Auditors,False,True,True
+Add-on,A083,Back office,Accountants and Auditors,False,True,True
+Add-on,A086,Back office,Financial and Investment Analysts,True,True,True
+Add-on,A087,Back office,Financial and Investment Analysts,True,True,True
+Add-on,A201,Back office,Lawyers,True,True,True
+Add-on,A226,Back office,"Bookkeeping, Accounting, and Auditing Clerks",True,True,True
+Add-on,A003,Business support,General and Operations Managers,False,False,True
+Add-on,A004,Business support,General and Operations Managers,False,False,True
+Add-on,A021,Business support,Administrative Services Managers,False,True,True
+Add-on,A062,Business support,Management Analysts,False,True,True
+Add-on,A063,Business support,Management Analysts,False,True,True
+Add-on,A064,Business support,Management Analysts,False,True,True
+Add-on,A065,Business support,Management Analysts,False,False,True
+Add-on,A066,Business support,Management Analysts,False,False,True
+Add-on,A067,Business support,Management Analysts,False,False,True
+Add-on,A076,Business support,"Business Operations Specialists, All Other",False,True,True
+Add-on,A077,Business support,"Business Operations Specialists, All Other",False,True,True
+Add-on,A078,Business support,"Business Operations Specialists, All Other",False,False,True
+Add-on,A079,Business support,"Business Operations Specialists, All Other",False,False,True
+Add-on,A080,Business support,"Business Operations Specialists, All Other",False,False,True
+Add-on,A239,Business support,Executive Secretaries and Executive Administrative Assistants,True,True,True
+Add-on,A240,Business support,Executive Secretaries and Executive Administrative Assistants,False,False,True
+Add-on,A241,Business support,"Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",False,True,True
+Add-on,A242,Business support,Data Entry Keyers,True,True,True
+Add-on,A243,Business support,"Office Clerks, General",True,True,True
+Add-on,A244,Business support,"Office Clerks, General",True,True,True
+Add-on,A088,IT infrastructure & support,Computer Systems Analysts,False,False,True
+Add-on,A089,IT infrastructure & support,Computer Systems Analysts,False,False,True
+Add-on,A093,IT infrastructure & support,Computer Network Support Specialists,False,True,True
+Add-on,A094,IT infrastructure & support,Computer Network Support Specialists,False,True,True
+Add-on,A095,IT infrastructure & support,Computer User Support Specialists,True,True,True
+Add-on,A096,IT infrastructure & support,Computer User Support Specialists,True,True,True
+Add-on,A097,IT infrastructure & support,Computer User Support Specialists,True,True,True
+Add-on,A098,IT infrastructure & support,Computer User Support Specialists,True,True,True
+Add-on,A099,IT infrastructure & support,Computer User Support Specialists,True,True,True
+Add-on,A102,IT infrastructure & support,Computer Network Architects,False,False,True
+Add-on,A103,IT infrastructure & support,Computer Network Architects,False,False,True
+Add-on,A105,IT infrastructure & support,Database Administrators,False,True,True
+Add-on,A106,IT infrastructure & support,Network and Computer Systems Administrators,False,True,True
+Add-on,A107,IT infrastructure & support,Network and Computer Systems Administrators,False,False,True
+Add-on,A001,Leadership,Chief Executives,False,False,True
+Add-on,A009,Leadership,Marketing Managers,False,True,True
+Add-on,A014,Leadership,Sales Managers,False,False,True
+Add-on,A023,Leadership,Computer and Information Systems Managers,False,True,True
+Add-on,A031,Leadership,Financial Managers,True,True,True
+Add-on,A038,Leadership,Human Resources Managers,True,True,True
+Add-on,A010,Marketing & customer service,Marketing Managers,False,False,True
+Add-on,A011,Marketing & customer service,Marketing Managers,False,False,True
+Add-on,A020,Marketing & customer service,Public Relations Managers,False,True,True
+Add-on,A070,Marketing & customer service,Market Research Analysts and Marketing Specialists,False,True,True
+Add-on,A071,Marketing & customer service,Market Research Analysts and Marketing Specialists,False,True,True
+Add-on,A072,Marketing & customer service,Market Research Analysts and Marketing Specialists,False,False,True
+Add-on,A073,Marketing & customer service,Market Research Analysts and Marketing Specialists,False,False,True
+Add-on,A202,Marketing & customer service,Public Relations Specialists,False,True,True
+Add-on,A227,Marketing & customer service,Customer Service Representatives,False,True,True
+Add-on,A228,Marketing & customer service,Customer Service Representatives,False,True,True
+Add-on,A229,Marketing & customer service,Customer Service Representatives,False,True,True
+Platform,12,Platform layers,Department Leader,False,True,True
+Platform,126,Platform layers,Regional Leader,False,False,True
+Platform,130,Platform layers,Regional Leader,False,False,True
+Platform,138,Platform layers,Regional Leader,False,False,True
+Platform,14,Platform layers,Department Leader,False,True,True
+Platform,140,Platform layers,Regional Leader,False,False,True
+Platform,144,Platform layers,Regional Leader,False,False,True
+Platform,150,Platform layers,Regional Leader,False,False,True
+Platform,159,Platform layers,Regional Leader,False,False,True
+Platform,16,Platform layers,Department Leader,False,True,True
+Platform,171,Platform layers,Regional Leader,False,False,True
+Platform,175,Platform layers,Regional Leader,False,False,True
+Platform,179,Platform layers,Regional Leader,False,False,True
+Platform,18,Platform layers,Department Leader,False,True,True
+Platform,180,Platform layers,Regional Leader,False,False,True
+Platform,189,Platform layers,Regional Leader,False,False,True
+Platform,20,Platform layers,Department Leader,False,True,True
+Platform,205,Platform layers,Regional Leader,False,False,True
+Platform,22,Platform layers,Department Leader,False,True,True
+Platform,30,Platform layers,Department Leader,False,True,True
+Platform,32,Platform layers,Department Leader,False,True,True
+Platform,33,Platform layers,Department Leader,False,True,True
+Platform,35,Platform layers,Department Leader,False,True,True
+Platform,37,Platform layers,Department Leader,False,True,True
+Platform,39,Platform layers,Department Leader,False,True,True
+Platform,41,Platform layers,Department Leader,False,True,True
+Platform,43,Platform layers,Department Leader,False,True,True
+Platform,45,Platform layers,Department Leader,False,True,True
+Platform,47,Platform layers,Department Leader,False,True,True
+Platform,48,Platform layers,Department Leader,False,True,True
+Platform,50,Platform layers,Department Leader,False,True,True
+Platform,52,Platform layers,Department Leader,False,True,True
+Platform,97,Platform layers,Regional Leader,False,False,True
+Platform,99,Platform layers,Regional Leader,False,False,True
+Add-on,A018,Sales coverage,Sales Managers,False,False,True
+Add-on,A019,Sales coverage,Sales Managers,False,False,True
+Add-on,A204,Sales coverage,"Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",False,False,True
+Add-on,A224,Sales coverage,"Sales and Related Workers, All Other",False,False,True

@@ -4,6 +4,7 @@ import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/600.css";
 import "./globals.css";
 import SiteNav from "@/components/SiteNav";
+import Co from "@/components/Co";
 
 export const metadata: Metadata = {
   title: { default: "Gustavo Barasz · Workforce analytics portfolio", template: "%s · Gustavo Barasz" },
@@ -24,7 +25,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="site-footer">
           <div className="inner">
             <p>
-              Personal portfolio project. Nebuchadnezzar Equity Partners, Switch &amp; Apoc Software and Tank &amp; Dozer Devices are fictional.
+              Personal portfolio project. <Co>Nebuchadnezzar Equity Partners</Co>, <Co>Switch &amp; Apoc Software</Co> and <Co>Tank &amp; Dozer Devices</Co> are
+              fictional, named after the ship and crew in The Matrix (1999).
               Data: a public-domain sample HR database (hrsample, CC0) and U.S. government sources (BLS, O*NET); financials are calibrated to
               public peers&apos; SEC filings. No employer, client or personal data is used.
             </p>

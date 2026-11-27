@@ -123,3 +123,58 @@ data = {
 }
 (DEST / "method.json").write_text(json.dumps(data, indent=1))
 print("wrote", DEST / "method.json", f"({(DEST / 'method.json').stat().st_size/1024:.0f} KB)")
+
+# ---------------------------------------------------------------- case.json (step 09: integration scenarios)
+OUTP = ROOT / "data" / "outputs"
+scen = pd.read_csv(OUTP / "integration_scenarios.csv")
+opts = pd.read_csv(OUTP / "lever_options.csv").fillna({"roles": ""})
+dmap = pd.read_csv(OUTP / "duplication_map.csv")
+LEVERS = list(dict.fromkeys(opts.lever))
+GROUP_ORDER = ["Capability (protected)", "Business support", "Sales coverage", "IT infrastructure & support",
+               "Back office", "Marketing & customer service", "Leadership"]
+groups = [{"group": g, "positions": int((dmap.role_group == g).sum()), "protected": g == "Capability (protected)"}
+          for g in GROUP_ORDER]
+levers = [{"lever": l, "company": opts[opts.lever == l].company.iloc[0],
+           "options": [{"setting": r.setting, "positions": int(r.positions), "runRate": round(r.run_rate_musd, 4),
+                        "severance": round(r.severance_musd + r.benefits_cont_musd, 4), "roles": r.roles}
+                       for r in opts[opts.lever == l].itertuples()]} for l in LEVERS]
+scenarios = []
+for r in scen.to_dict("records"):
+    settings = {l: r[f"lever: {l}"] for l in LEVERS}
+    by_lever = {l: round(float(opts[(opts.lever == l) & (opts.setting == settings[l])].run_rate_musd.iloc[0]), 4) for l in LEVERS}
+    scenarios.append({
+        "id": r["scenario"], "name": r["name"], "settings": settings, "byLever": by_lever,
+        "positionsRemoved": int(r["positions_removed"]), "addonRemoved": int(r["addon_removed"]),
+        "addonShare": round(r["addon_share_removed"], 4), "platformRemoved": int(r["platform_removed"]),
+        "combinedShare": round(r["combined_share_removed"], 4),
+        "runRate": round(r["run_rate_musd"], 4), "pctTarget": round(r["pct_of_target"], 4),
+        "severance": round(r["severance_and_benefits_musd"], 4), "retention": round(r["retention_musd"], 4),
+        "retentionRecipients": int(r["retention_recipients"]), "other": round(r["other_one_time_musd"], 4),
+        "oneTime": round(r["one_time_musd"], 4), "oneTimeX": round(r["one_time_x_run_rate"], 4),
+        "payback": round(r["payback_years"], 4),
+        "ramp": [round(r["year1_savings_musd"], 4), round(r["year2_savings_musd"], 4), round(r["year3_savings_musd"], 4)],
+        "ebitdaRunRate": round(r["combined_ebitda_run_rate"], 4), "multiple": round(r["price_to_addon_ebitda_plus_savings"], 4),
+        "salesRemoved": int(r["sales_roles_removed"]), "capabilityRemoved": int(r["capability_roles_removed"]),
+        "functionHeadSpan": [int(r["function_head_span_min"]), int(r["function_head_span_max"])],
+        "deptLeaderSpan": [int(r["dept_leader_span_min"]), int(r["dept_leader_span_max"])],
+        "regionalSpan2": int(r["regional_leaders_span_2_or_less"]), "hrPer100": round(r["hr_per_100_after"], 2),
+    })
+case = {
+    "target": dealmap["Run-rate cost synergy target ($M)"], "price": dealmap["Purchase price, enterprise value ($M)"],
+    "combinedEbitda": dealmap["Combined EBITDA before synergies ($M)"], "addonPositions": int(len(dmap)),
+    "groups": groups, "levers": levers, "scenarios": scenarios, "recommended": "B",
+    "hrBenchmarkPer100": float(scen.hr_benchmark_per_100.iloc[0]),
+    "assumptions": [
+        {"item": "Benefits load", "value": "1.4245 x base pay", "source": "BLS Employer Costs for Employee Compensation, June 2025 (wages = 70.2% of compensation)"},
+        {"item": "Severance", "value": "1 week per year of service (professionals), 2 weeks (managers, executives); 4-week floor, 26-week cap", "source": "WorldatWork via SHRM; PlanSponsor; Hewitt; Pave"},
+        {"item": "Add-on tenure", "value": "4.9 years", "source": "BLS Employee Tenure, January 2026: manufacturing median"},
+        {"item": "Benefits continuation", "value": "3 months of non-wage cost", "source": "SHRM: 3 months is typical"},
+        {"item": "Retention awards", "value": "40% of base pay (140% for the CEO)", "source": "WTW 2024 M&A Retention Study averages"},
+        {"item": "Other one-time costs", "value": "0.5x run-rate savings (systems, program office, advisors)", "source": "Assumption, tested against Deloitte's 0.5x-1.5x range for total one-time cost"},
+        {"item": "Ramp to full savings", "value": "40% / 80% / 100% over three years", "source": "BCG: 70% of buyers need 2-3 years; average 2.8"},
+        {"item": "Span ranges", "value": "Player/coach 3-5, coach 6-7, supervisor 8-10, facilitator 11-15", "source": "McKinsey, How to identify the right spans of control"},
+        {"item": "HR staffing benchmark", "value": "1.98 HR staff per 100 employees", "source": "SHRM CHRO benchmarking, 2025 median"},
+    ],
+}
+(DEST / "case.json").write_text(json.dumps(case, indent=1))
+print("wrote", DEST / "case.json")

@@ -1,0 +1,471 @@
+{
+ "target": 13.558,
+ "price": 213.206,
+ "combinedEbitda": 76.0,
+ "addonPositions": 300,
+ "groups": [
+  {
+   "group": "Capability (protected)",
+   "positions": 187,
+   "protected": true
+  },
+  {
+   "group": "Business support",
+   "positions": 29,
+   "protected": false
+  },
+  {
+   "group": "Sales coverage",
+   "positions": 27,
+   "protected": false
+  },
+  {
+   "group": "IT infrastructure & support",
+   "positions": 19,
+   "protected": false
+  },
+  {
+   "group": "Back office",
+   "positions": 17,
+   "protected": false
+  },
+  {
+   "group": "Marketing & customer service",
+   "positions": 15,
+   "protected": false
+  },
+  {
+   "group": "Leadership",
+   "positions": 6,
+   "protected": false
+  }
+ ],
+ "levers": [
+  {
+   "lever": "Leadership",
+   "company": "Add-on",
+   "options": [
+    {
+     "setting": "Off",
+     "positions": 0,
+     "runRate": 0.0,
+     "severance": 0.0,
+     "roles": ""
+    },
+    {
+     "setting": "Light",
+     "positions": 2,
+     "runRate": 0.8882,
+     "severance": 0.1837,
+     "roles": "Financial Managers (1); Human Resources Managers (1)"
+    },
+    {
+     "setting": "Medium",
+     "positions": 4,
+     "runRate": 1.7985,
+     "severance": 0.3719,
+     "roles": "Financial Managers (1); Human Resources Managers (1); Marketing Managers (1); Computer and Information Systems Managers (1)"
+    },
+    {
+     "setting": "Full",
+     "positions": 6,
+     "runRate": 2.9914,
+     "severance": 0.6187,
+     "roles": "Financial Managers (1); Human Resources Managers (1); Marketing Managers (1); Computer and Information Systems Managers (1); Chief Executives (1); Sales Managers (1)"
+    }
+   ]
+  },
+  {
+   "lever": "Back office",
+   "company": "Add-on",
+   "options": [
+    {
+     "setting": "Off",
+     "positions": 0,
+     "runRate": 0.0,
+     "severance": 0.0,
+     "roles": ""
+    },
+    {
+     "setting": "Light",
+     "positions": 6,
+     "runRate": 1.0827,
+     "severance": 0.1691,
+     "roles": "Financial and Investment Analysts (2); Financial Managers (1); Bookkeeping, Accounting, and Auditing Clerks (1); Human Resources Specialists (1); Lawyers (1)"
+    },
+    {
+     "setting": "Medium",
+     "positions": 12,
+     "runRate": 1.8363,
+     "severance": 0.2751,
+     "roles": "Accountants and Auditors (3); Financial and Investment Analysts (2); Human Resources Specialists (2); Training and Development Specialists (2); Financial Managers (1); Bookkeeping, Accounting, and Auditing Clerks (1); Lawyers (1)"
+    },
+    {
+     "setting": "Full",
+     "positions": 14,
+     "runRate": 2.2328,
+     "severance": 0.3477,
+     "roles": "Human Resources Specialists (3); Accountants and Auditors (3); Financial Managers (2); Financial and Investment Analysts (2); Training and Development Specialists (2); Bookkeeping, Accounting, and Auditing Clerks (1); Lawyers (1)"
+    }
+   ]
+  },
+  {
+   "lever": "IT infrastructure & support",
+   "company": "Add-on",
+   "options": [
+    {
+     "setting": "Off",
+     "positions": 0,
+     "runRate": 0.0,
+     "severance": 0.0,
+     "roles": ""
+    },
+    {
+     "setting": "Light",
+     "positions": 5,
+     "runRate": 0.5739,
+     "severance": 0.0808,
+     "roles": "Computer User Support Specialists (5)"
+    },
+    {
+     "setting": "Medium",
+     "positions": 9,
+     "runRate": 1.1236,
+     "severance": 0.158,
+     "roles": "Computer User Support Specialists (5); Computer Network Support Specialists (2); Network and Computer Systems Administrators (1); Database Administrators (1)"
+    },
+    {
+     "setting": "Full",
+     "positions": 14,
+     "runRate": 2.1064,
+     "severance": 0.2962,
+     "roles": "Computer User Support Specialists (5); Computer Network Support Specialists (2); Network and Computer Systems Administrators (2); Computer Network Architects (2); Computer Systems Analysts (2); Database Administrators (1)"
+    }
+   ]
+  },
+  {
+   "lever": "Marketing & customer service",
+   "company": "Add-on",
+   "options": [
+    {
+     "setting": "Off",
+     "positions": 0,
+     "runRate": 0.0,
+     "severance": 0.0,
+     "roles": ""
+    },
+    {
+     "setting": "Medium",
+     "positions": 7,
+     "runRate": 1.034,
+     "severance": 0.1629,
+     "roles": "Customer Service Representatives (3); Market Research Analysts and Marketing Specialists (2); Public Relations Managers (1); Public Relations Specialists (1)"
+    },
+    {
+     "setting": "Full",
+     "positions": 11,
+     "runRate": 1.9773,
+     "severance": 0.334,
+     "roles": "Market Research Analysts and Marketing Specialists (4); Customer Service Representatives (3); Marketing Managers (2); Public Relations Managers (1); Public Relations Specialists (1)"
+    }
+   ]
+  },
+  {
+   "lever": "Business support",
+   "company": "Add-on",
+   "options": [
+    {
+     "setting": "Off",
+     "positions": 0,
+     "runRate": 0.0,
+     "severance": 0.0,
+     "roles": ""
+    },
+    {
+     "setting": "Light",
+     "positions": 4,
+     "runRate": 0.3094,
+     "severance": 0.0436,
+     "roles": "Office Clerks, General (2); Data Entry Keyers (1); Executive Secretaries and Executive Administrative Assistants (1)"
+    },
+    {
+     "setting": "Medium",
+     "positions": 11,
+     "runRate": 1.6758,
+     "severance": 0.2357,
+     "roles": "Management Analysts (3); Office Clerks, General (2); Business Operations Specialists, All Other (2); Data Entry Keyers (1); Executive Secretaries and Executive Administrative Assistants (1); Administrative Services Managers (1); Secretaries and Administrative Assistants, Except Legal, Medical, and Executive (1)"
+    },
+    {
+     "setting": "Full",
+     "positions": 20,
+     "runRate": 3.657,
+     "severance": 0.5143,
+     "roles": "Management Analysts (6); Business Operations Specialists, All Other (5); Office Clerks, General (2); Executive Secretaries and Executive Administrative Assistants (2); General and Operations Managers (2); Data Entry Keyers (1); Administrative Services Managers (1); Secretaries and Administrative Assistants, Except Legal, Medical, and Executive (1)"
+    }
+   ]
+  },
+  {
+   "lever": "Sales coverage",
+   "company": "Add-on",
+   "options": [
+    {
+     "setting": "Off",
+     "positions": 0,
+     "runRate": 0.0,
+     "severance": 0.0,
+     "roles": ""
+    },
+    {
+     "setting": "Full",
+     "positions": 4,
+     "runRate": 0.9636,
+     "severance": 0.1355,
+     "roles": "Sales Managers (2); Sales and Related Workers, All Other (1); Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel (1)"
+    }
+   ]
+  },
+  {
+   "lever": "Platform layers",
+   "company": "Platform",
+   "options": [
+    {
+     "setting": "Off",
+     "positions": 0,
+     "runRate": 0.0,
+     "severance": 0.0,
+     "roles": ""
+    },
+    {
+     "setting": "Medium",
+     "positions": 19,
+     "runRate": 6.5553,
+     "severance": 1.8527,
+     "roles": "Department Leader (19)"
+    },
+    {
+     "setting": "Full",
+     "positions": 34,
+     "runRate": 10.3036,
+     "severance": 2.8,
+     "roles": "Department Leader (19); Regional Leader (15)"
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "A",
+   "name": "Share the back office",
+   "settings": {
+    "Leadership": "Light",
+    "Back office": "Light",
+    "IT infrastructure & support": "Light",
+    "Marketing & customer service": "Off",
+    "Business support": "Light",
+    "Sales coverage": "Off",
+    "Platform layers": "Off"
+   },
+   "byLever": {
+    "Leadership": 0.8882,
+    "Back office": 1.0827,
+    "IT infrastructure & support": 0.5739,
+    "Marketing & customer service": 0.0,
+    "Business support": 0.3094,
+    "Sales coverage": 0.0,
+    "Platform layers": 0.0
+   },
+   "positionsRemoved": 17,
+   "addonRemoved": 17,
+   "addonShare": 0.0567,
+   "platformRemoved": 0,
+   "combinedShare": 0.0113,
+   "runRate": 2.8543,
+   "pctTarget": 0.2105,
+   "severance": 0.477,
+   "retention": 2.1085,
+   "retentionRecipients": 15,
+   "other": 1.4271,
+   "oneTime": 4.0127,
+   "oneTimeX": 1.4058,
+   "payback": 2.2058,
+   "ramp": [
+    1.1417,
+    2.2834,
+    2.8543
+   ],
+   "ebitdaRunRate": 78.8543,
+   "multiple": 38.5246,
+   "salesRemoved": 0,
+   "capabilityRemoved": 0,
+   "functionHeadSpan": [
+    4,
+    6
+   ],
+   "deptLeaderSpan": [
+    3,
+    3
+   ],
+   "regionalSpan2": 36,
+   "hrPer100": 4.64
+  },
+  {
+   "id": "B",
+   "name": "Integrate functions, fix the narrow layer",
+   "settings": {
+    "Leadership": "Medium",
+    "Back office": "Medium",
+    "IT infrastructure & support": "Medium",
+    "Marketing & customer service": "Medium",
+    "Business support": "Medium",
+    "Sales coverage": "Off",
+    "Platform layers": "Medium"
+   },
+   "byLever": {
+    "Leadership": 1.7985,
+    "Back office": 1.8363,
+    "IT infrastructure & support": 1.1236,
+    "Marketing & customer service": 1.034,
+    "Business support": 1.6758,
+    "Sales coverage": 0.0,
+    "Platform layers": 6.5553
+   },
+   "positionsRemoved": 62,
+   "addonRemoved": 43,
+   "addonShare": 0.1433,
+   "platformRemoved": 19,
+   "combinedShare": 0.0412,
+   "runRate": 14.0234,
+   "pctTarget": 1.0343,
+   "severance": 3.0564,
+   "retention": 2.6069,
+   "retentionRecipients": 25,
+   "other": 7.0117,
+   "oneTime": 12.675,
+   "oneTimeX": 0.9038,
+   "payback": 1.6298,
+   "ramp": [
+    5.6094,
+    11.2187,
+    14.0234
+   ],
+   "ebitdaRunRate": 90.0234,
+   "multiple": 12.7642,
+   "salesRemoved": 0,
+   "capabilityRemoved": 0,
+   "functionHeadSpan": [
+    2,
+    3
+   ],
+   "deptLeaderSpan": [
+    6,
+    9
+   ],
+   "regionalSpan2": 36,
+   "hrPer100": 4.57
+  },
+  {
+   "id": "C",
+   "name": "Full integration",
+   "settings": {
+    "Leadership": "Full",
+    "Back office": "Full",
+    "IT infrastructure & support": "Full",
+    "Marketing & customer service": "Full",
+    "Business support": "Full",
+    "Sales coverage": "Full",
+    "Platform layers": "Full"
+   },
+   "byLever": {
+    "Leadership": 2.9914,
+    "Back office": 2.2328,
+    "IT infrastructure & support": 2.1064,
+    "Marketing & customer service": 1.9773,
+    "Business support": 3.657,
+    "Sales coverage": 0.9636,
+    "Platform layers": 10.3036
+   },
+   "positionsRemoved": 103,
+   "addonRemoved": 69,
+   "addonShare": 0.23,
+   "platformRemoved": 34,
+   "combinedShare": 0.0678,
+   "runRate": 24.2322,
+   "pctTarget": 1.7873,
+   "severance": 5.0465,
+   "retention": 2.8313,
+   "retentionRecipients": 40,
+   "other": 12.1161,
+   "oneTime": 19.9939,
+   "oneTimeX": 0.8251,
+   "payback": 1.5314,
+   "ramp": [
+    9.6929,
+    19.3857,
+    24.2322
+   ],
+   "ebitdaRunRate": 100.2322,
+   "multiple": 7.9223,
+   "salesRemoved": 4,
+   "capabilityRemoved": 0,
+   "functionHeadSpan": [
+    2,
+    3
+   ],
+   "deptLeaderSpan": [
+    4,
+    8
+   ],
+   "regionalSpan2": 6,
+   "hrPer100": 4.63
+  }
+ ],
+ "recommended": "B",
+ "hrBenchmarkPer100": 1.98,
+ "assumptions": [
+  {
+   "item": "Benefits load",
+   "value": "1.4245 x base pay",
+   "source": "BLS Employer Costs for Employee Compensation, June 2025 (wages = 70.2% of compensation)"
+  },
+  {
+   "item": "Severance",
+   "value": "1 week per year of service (professionals), 2 weeks (managers, executives); 4-week floor, 26-week cap",
+   "source": "WorldatWork via SHRM; PlanSponsor; Hewitt; Pave"
+  },
+  {
+   "item": "Add-on tenure",
+   "value": "4.9 years",
+   "source": "BLS Employee Tenure, January 2026: manufacturing median"
+  },
+  {
+   "item": "Benefits continuation",
+   "value": "3 months of non-wage cost",
+   "source": "SHRM: 3 months is typical"
+  },
+  {
+   "item": "Retention awards",
+   "value": "40% of base pay (140% for the CEO)",
+   "source": "WTW 2024 M&A Retention Study averages"
+  },
+  {
+   "item": "Other one-time costs",
+   "value": "0.5x run-rate savings (systems, program office, advisors)",
+   "source": "Assumption, tested against Deloitte's 0.5x-1.5x range for total one-time cost"
+  },
+  {
+   "item": "Ramp to full savings",
+   "value": "40% / 80% / 100% over three years",
+   "source": "BCG: 70% of buyers need 2-3 years; average 2.8"
+  },
+  {
+   "item": "Span ranges",
+   "value": "Player/coach 3-5, coach 6-7, supervisor 8-10, facilitator 11-15",
+   "source": "McKinsey, How to identify the right spans of control"
+  },
+  {
+   "item": "HR staffing benchmark",
+   "value": "1.98 HR staff per 100 employees",
+   "source": "SHRM CHRO benchmarking, 2025 median"
+  }
+ ]
+}

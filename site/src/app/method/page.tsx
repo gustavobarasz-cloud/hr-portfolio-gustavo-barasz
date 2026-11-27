@@ -11,6 +11,7 @@ import PeerStrips from "@/components/charts/PeerStrips";
 import Waterfall from "@/components/charts/Waterfall";
 import DealMath from "@/components/charts/DealMath";
 import { fmtInt, fmtM, fmtPct, fmtX } from "@/lib/format";
+import Co from "@/components/Co";
 
 export const metadata: Metadata = { title: "How it was built" };
 
@@ -58,7 +59,7 @@ export default function MethodPage() {
       <Step n={1} title="Start from positions, not people" vizTitle="From raw records to priced positions"
         visual={<Funnel rows={d.funnel} />}>
         <p>
-          {n.platform} is built from <a href="https://github.com/harryahlas/hrsample">hrsample</a>, a public-domain
+          <Co>{n.platform}</Co> is built from <a href="https://github.com/harryahlas/hrsample">hrsample</a>, a public-domain
           sample HR database with a real reporting tree. The unit of analysis is the position, the funded seat, rather
           than the person sitting in it.
         </p>
@@ -121,7 +122,7 @@ export default function MethodPage() {
           equipment manufacturing ({d.addon.occupations} occupations), paid at that industry&apos;s wages.
         </p>
         <p>
-          {d.addon.overlapPositions} of its positions sit in job families {n.platform} already has. That&apos;s where duplication can
+          {d.addon.overlapPositions} of its positions sit in job families <Co>{n.platform}</Co> already has. That&apos;s where duplication can
           be. The other {d.addon.newCapabilityPositions} are capabilities the buyer lacks, which is what it paid for.
         </p>
         <div className="why"><b>Stated plainly</b>The add-on&apos;s reporting lines come from written rules, so its spans are never presented as findings. On Day 1 the estimate is replaced with real HR data.</div>
@@ -131,7 +132,7 @@ export default function MethodPage() {
         visual={<PeerStrips peers={d.peers.rows} medians={d.peers.medians} names={n} />}>
         <p>
           Neither company is real, so their financials come from real ones. Five U.S.-listed software and services firms
-          stand in for {n.platform}, and five computer hardware makers for {n.addon}. Each filing was checked line by line:
+          stand in for <Co>{n.platform}</Co>, and five computer hardware makers for <Co>{n.addon}</Co>. Each filing was checked line by line:
           revenue minus costs had to equal the reported profit.
         </p>
         <p>
@@ -151,7 +152,7 @@ export default function MethodPage() {
         <p>
           People cost is built the other way, bottom-up: every position&apos;s market pay plus 42% for benefits, the private-industry
           average BLS reports. If that ever exceeded total costs, the model would be wrong. It doesn&apos;t: people are {fmtPct(plat.peopleShareOfCost)} of
-          {" "}{n.platform}&apos;s costs and {fmtPct(add.peopleShareOfCost)} of {n.addon}&apos;s, which fits a services business and a hardware maker.
+          {" "}<Co>{n.platform}</Co>&apos;s costs and {fmtPct(add.peopleShareOfCost)} of <Co>{n.addon}</Co>&apos;s, which fits a services business and a hardware maker.
         </p>
       </Step>
 

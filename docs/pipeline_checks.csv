@@ -29,3 +29,22 @@ P&L Platform: gross profit = revenue - cost of revenue,True,
 P&L Platform: people cost below total cost base,True,81.3%
 P&L Add-on: gross profit = revenue - cost of revenue,True,
 P&L Add-on: people cost below total cost base,True,31.2%
+Scenarios: every removed position exists in its roster,True,
+Scenario A: savings recomputed from the position list,True,$2.854M vs $2.854M
+Scenario A: no position removed twice,True,
+Scenario A: equals the sum of its lever settings,True,
+Scenario A: one-time cost within 0.5x-1.5x of run-rate savings (Deloitte),True,1.41x
+Scenario A: retention pool under 2% of purchase price (WTW),True,0.99%
+Scenario B: savings recomputed from the position list,True,$14.023M vs $14.023M
+Scenario B: no position removed twice,True,
+Scenario B: equals the sum of its lever settings,True,
+Scenario B: one-time cost within 0.5x-1.5x of run-rate savings (Deloitte),True,0.90x
+Scenario B: retention pool under 2% of purchase price (WTW),True,1.22%
+Scenario C: savings recomputed from the position list,True,$24.232M vs $24.232M
+Scenario C: no position removed twice,True,
+Scenario C: equals the sum of its lever settings,True,
+Scenario C: one-time cost within 0.5x-1.5x of run-rate savings (Deloitte),True,0.83x
+Scenario C: retention pool under 2% of purchase price (WTW),True,1.33%
+Scenarios: no protected capability role removed in any scenario,True,187 protected roles
+Scenario B: within 10% of the synergy target (the medium case),True,103%
+Scenario B: merged department leaders run 6-9 regional leaders (McKinsey coach/supervisor),True,6-9

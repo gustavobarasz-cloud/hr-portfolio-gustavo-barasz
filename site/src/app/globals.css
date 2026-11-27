@@ -8,7 +8,8 @@
   --accent: #1757ac;
   --series-1: #257de0;          /* platform: Switch & Apoc */
   --series-2: #f47230;          /* add-on: Tank & Dozer; also the single emphasis color */
-  --neutral-mark: #a8afbd;      /* costs, "before" values */
+  --neutral-mark: #a8afbd;
+  --matrix: #17703f;            /* the fictional company names only; 5.8:1 on paper */      /* costs, "before" values */
   --grid: #e7e7e7;
   --axis: #c2c2c2;
   --serif: "Newsreader Variable", Georgia, serif;
@@ -80,6 +81,7 @@ svg text { font-family: var(--sans); }
 .chart .value { fill: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .chart .grid { stroke: var(--grid); stroke-width: 1; }
 .chart .axis { stroke: var(--axis); stroke-width: 1; }
+.chart .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
 
 /* Bars grow when the step scrolls into view */
 .grow { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
@@ -116,4 +118,50 @@ details.numbers td.r, details.numbers th.r { text-align: right; }
   /* Keep chart text legible: charts hold a minimum width and scroll sideways inside their card */
   .chart { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .chart svg { min-width: 520px; }
+}
+
+/* The Matrix nod: fictional company names in running text and the footer. Never used in charts. */
+.co { color: var(--matrix); font-weight: 500; }
+
+/* Case page */
+.case-full { border-top: 1px solid var(--rule); padding: 4.5rem 0 1rem; }
+.case-full h2 { margin-bottom: 1.5rem; }
+.case-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; }
+.case-cols p { max-width: var(--measure); }
+.case-cols .why:first-child { margin-top: 0; }
+.compare-wrap { margin-top: 2.5rem; overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.5rem; }
+.compare { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.compare caption { text-align: left; margin-bottom: 1rem; }
+.compare th, .compare td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.compare thead th { font-weight: 600; font-size: 0.88rem; border-bottom: 2px solid var(--ink); }
+.compare tbody th { font-weight: 400; color: var(--slate); width: 30%; }
+.compare .group { display: block; font-weight: 600; color: var(--ink); font-size: 0.8rem; margin-bottom: 0.2rem; }
+.compare tr.group-start th, .compare tr.group-start td { padding-top: 1.1rem; }
+.compare .rec { background: #eef4fc; }
+.compare thead th.rec { border-bottom-color: var(--accent); }
+.assumptions { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.assumptions th, .assumptions td { text-align: left; padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.assumptions thead th { font-weight: 600; border-bottom: 2px solid var(--ink); }
+.assumptions tbody th { font-weight: 600; width: 20%; }
+.assumptions td:last-child { color: var(--slate); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 900px) {
+  .case-cols { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .assumptions thead { display: none; }
+  .assumptions tr { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+  .assumptions th, .assumptions td { display: block; border: 0; padding: 0.1rem 0; width: auto; }
+}
+
+.compare-cards { display: none; }
+@media (max-width: 700px) {
+  .compare-wrap { display: none; }
+  .compare-cards { display: grid; gap: 1rem; margin-top: 2rem; }
+  .scard { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; }
+  .scard.rec { border: 2px solid var(--accent); }
+  .scard h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .scard dl { margin: 0; }
+  .scard dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; border-bottom: 1px solid var(--rule); font-size: 0.9rem; }
+  .scard dl div:last-child { border-bottom: 0; }
+  .scard dt { color: var(--slate); }
+  .scard dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 }

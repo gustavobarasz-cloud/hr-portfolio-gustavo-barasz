@@ -95,6 +95,46 @@ for co in ["Platform", "Add-on"]:
     check(f"P&L {co}: people cost below total cost base", c["People cost, fully loaded"] < c["Total cost base"],
           f"{c['People cost as % of cost base']:.1%}")
 
+# ---- Integration scenarios (step 09) -------------------------------------------------
+OUTD = ROOT / "data" / "outputs"
+scen = pd.read_csv(OUTD / "integration_scenarios.csv").set_index("scenario")
+spos = pd.read_csv(OUTD / "scenario_positions.csv", dtype={"desk_id": str})
+opts = pd.read_csv(OUTD / "lever_options.csv")
+dup = pd.read_csv(OUTD / "duplication_map.csv", dtype={"desk_id": str})
+LOADC = 1 / 0.702
+roster = pd.concat([
+    pd.read_csv(CLEAN / "addon_positions.csv", dtype={"desk_id": str}).assign(company="Add-on"),
+    pd.read_csv(CLEAN / "platform_positions_priced.csv").assign(company="Platform"),
+])
+roster["desk_id"] = roster.desk_id.astype(str)
+roster = roster.set_index(["company", "desk_id"])
+key = list(zip(spos.company, spos.desk_id))
+check("Scenarios: every removed position exists in its roster", all(k in roster.index for k in key))
+for sc in ["A", "B", "C"]:
+    ids = spos[spos[f"in_{sc}"]]
+    k = list(zip(ids.company, ids.desk_id))
+    r = roster.loc[k]
+    recomputed = (r.base_pay_2025 * r.filled).sum() * LOADC / 1e6
+    check(f"Scenario {sc}: savings recomputed from the position list", abs(recomputed - scen.loc[sc, "run_rate_musd"]) < 0.001,
+          f"${recomputed:.3f}M vs ${scen.loc[sc, 'run_rate_musd']:.3f}M")
+    check(f"Scenario {sc}: no position removed twice", len(k) == len(set(k)))
+    lever_sum = sum(opts[(opts.lever == l) & (opts.setting == scen.loc[sc, f"lever: {l}"])].run_rate_musd.sum()
+                    for l in opts.lever.unique())
+    check(f"Scenario {sc}: equals the sum of its lever settings", abs(lever_sum - scen.loc[sc, "run_rate_musd"]) < 0.001)
+    check(f"Scenario {sc}: one-time cost within 0.5x-1.5x of run-rate savings (Deloitte)",
+          0.5 <= scen.loc[sc, "one_time_x_run_rate"] <= 1.5, f"{scen.loc[sc, 'one_time_x_run_rate']:.2f}x")
+    check(f"Scenario {sc}: retention pool under 2% of purchase price (WTW)", scen.loc[sc, "retention_pct_of_price"] < 0.02,
+          f"{scen.loc[sc, 'retention_pct_of_price']:.2%}")
+protected = set(dup[dup.role_group == "Capability (protected)"].desk_id)
+cut_addon = set(spos[(spos.company == "Add-on") & spos[["in_A", "in_B", "in_C"]].any(axis=1)].desk_id)
+check("Scenarios: no protected capability role removed in any scenario", not (protected & cut_addon),
+      f"{len(protected)} protected roles")
+check("Scenario B: within 10% of the synergy target (the medium case)", abs(scen.loc["B", "pct_of_target"] - 1) <= 0.10,
+      f"{scen.loc['B', 'pct_of_target']:.0%}")
+check("Scenario B: merged department leaders run 6-9 regional leaders (McKinsey coach/supervisor)",
+      scen.loc["B", "dept_leader_span_min"] >= 6 and scen.loc["B", "dept_leader_span_max"] <= 9,
+      f"{scen.loc['B', 'dept_leader_span_min']}-{scen.loc['B', 'dept_leader_span_max']}")
+
 # ---- Report --------------------------------------------------------------------------
 w = max(len(n) for n, _, _ in results)
 for n, ok, d in results:
