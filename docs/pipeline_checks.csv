@@ -1,0 +1,24 @@
+check,passed,detail
+Platform: exactly one top position,True,roots=1
+Platform: every parent exists,True,orphans=0
+Platform: no reporting loops,True,loops=0
+Platform: spans recount by a second method,True,abs diff=0
+Platform: spans sum to positions minus one,True,1236 vs 1236
+Platform: position count equals source hierarchy,True,1237 vs 1237
+Platform: filled + vacant = total,True,
+Platform: every position has a SOC code and market pay,True,
+Platform: base pay = market point x relative pay,True,
+Platform: relative pay within winsor bounds,True,range 0.819-1.634
+Platform: layer counts 1/9/42/157/1028,True,"{1: 1, 2: 9, 3: 42, 4: 157, 5: 1028}"
+Add-on: exactly one top position,True,roots=1
+Add-on: every parent exists,True,orphans=0
+Add-on: no reporting loops,True,loops=0
+Add-on: spans recount by a second method,True,abs diff=0
+Add-on: spans sum to positions minus one,True,299 vs 299
+Add-on: 300 positions,True,
+Add-on: each occupation within 1 position of its exact BLS share,True,max deviation 0.56
+Add-on: exactly one CEO,True,
+Add-on: pay equals market point,True,
+Add-on: managers are exactly the positions with reports,True,
+Crosswalk covers every platform job x function,True,
+Skills: every occupation has all 35 O*NET skills,True,81/81

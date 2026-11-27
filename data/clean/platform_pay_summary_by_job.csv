@@ -1,0 +1,13 @@
+level,job_name,headcount,median_base_pay_2025,median_eci_reference,eci_reference_vs_market
+E1 Executive,CEO,1,425660.0,,
+M1 Team leader,Regional Leader,153,180460.0,284518.0,1.58
+M2 Department leader,Department Leader,42,229916.0,882070.0,3.84
+M3 Function head,Business Leader,9,302220.0,794145.0,2.63
+P Professional,Analyst,103,106138.0,132688.0,1.25
+P Professional,Attorney,27,219570.0,245314.0,1.12
+P Professional,Consultant,115,111490.0,121793.5,1.09
+P Professional,Developer,101,132050.0,119735.0,0.91
+P Professional,Paralegal,19,84660.0,90274.0,1.07
+P Professional,Product Manager,85,99129.0,133457.0,1.35
+P Professional,Project Manager,101,125100.0,139571.5,1.12
+P Professional,Salesperson,449,103070.0,113500.5,1.1

@@ -1,0 +1,63 @@
+company,source_job,function,positions,level,job_family,soc_code,soc_title,onet_code,in_onet,confidence,rationale
+Platform,CEO,Executive,1,E1 Executive,Executive Leadership,11-1011,Chief Executives,11-1011.00,True,high,Chief executive of the company
+Platform,Regional Leader,Compliance,12,M1 Team leader,"Legal, Risk & Compliance",11-9199,"Managers, All Other",11-9199.00,True,medium,"SOC places Compliance Managers under 'Managers, All Other' (O*NET 11-9199.02)"
+Platform,Regional Leader,Finance,12,M1 Team leader,Finance & Accounting,11-3031,Financial Managers,11-3031.00,True,high,Financial Managers lead finance and accounting functions
+Platform,Regional Leader,Human Resources,12,M1 Team leader,Human Resources,11-3121,Human Resources Managers,11-3121.00,True,high,Human Resources Managers
+Platform,Regional Leader,Legal,15,M1 Team leader,"Legal, Risk & Compliance",11-9199,"Managers, All Other",11-9199.00,True,medium,Legal department heads; no dedicated legal-manager SOC. Alternative: 23-1011 Lawyers
+Platform,Regional Leader,Marketing,12,M1 Team leader,Marketing,11-2021,Marketing Managers,11-2021.00,True,high,Marketing Managers
+Platform,Regional Leader,Operations,15,M1 Team leader,Operations & Business Support,11-1021,General and Operations Managers,11-1021.00,True,high,General and Operations Managers
+Platform,Regional Leader,Sales,49,M1 Team leader,Sales & Account Management,11-2022,Sales Managers,11-2022.00,True,high,Sales Managers
+Platform,Regional Leader,Strategy,12,M1 Team leader,Strategy & Business Analysis,11-1021,General and Operations Managers,11-1021.00,True,medium,Strategy leaders run cross-functional planning; closest is General and Operations Managers
+Platform,Regional Leader,Technology,18,M1 Team leader,Software & IT,11-3021,Computer and Information Systems Managers,11-3021.00,True,high,Computer and Information Systems Managers
+Platform,Department Leader,Compliance,4,M2 Department leader,"Legal, Risk & Compliance",11-9199,"Managers, All Other",11-9199.00,True,medium,"SOC places Compliance Managers under 'Managers, All Other' (O*NET 11-9199.02)"
+Platform,Department Leader,Finance,4,M2 Department leader,Finance & Accounting,11-3031,Financial Managers,11-3031.00,True,high,Financial Managers lead finance and accounting functions
+Platform,Department Leader,Human Resources,4,M2 Department leader,Human Resources,11-3121,Human Resources Managers,11-3121.00,True,high,Human Resources Managers
+Platform,Department Leader,Legal,5,M2 Department leader,"Legal, Risk & Compliance",11-9199,"Managers, All Other",11-9199.00,True,medium,Legal department heads; no dedicated legal-manager SOC. Alternative: 23-1011 Lawyers
+Platform,Department Leader,Marketing,4,M2 Department leader,Marketing,11-2021,Marketing Managers,11-2021.00,True,high,Marketing Managers
+Platform,Department Leader,Operations,5,M2 Department leader,Operations & Business Support,11-1021,General and Operations Managers,11-1021.00,True,high,General and Operations Managers
+Platform,Department Leader,Sales,6,M2 Department leader,Sales & Account Management,11-2022,Sales Managers,11-2022.00,True,high,Sales Managers
+Platform,Department Leader,Strategy,4,M2 Department leader,Strategy & Business Analysis,11-1021,General and Operations Managers,11-1021.00,True,medium,Strategy leaders run cross-functional planning; closest is General and Operations Managers
+Platform,Department Leader,Technology,6,M2 Department leader,Software & IT,11-3021,Computer and Information Systems Managers,11-3021.00,True,high,Computer and Information Systems Managers
+Platform,Business Leader,Compliance,1,M3 Function head,"Legal, Risk & Compliance",11-9199,"Managers, All Other",11-9199.00,True,medium,"SOC places Compliance Managers under 'Managers, All Other' (O*NET 11-9199.02)"
+Platform,Business Leader,Finance,1,M3 Function head,Finance & Accounting,11-3031,Financial Managers,11-3031.00,True,high,Financial Managers lead finance and accounting functions
+Platform,Business Leader,Human Resources,1,M3 Function head,Human Resources,11-3121,Human Resources Managers,11-3121.00,True,high,Human Resources Managers
+Platform,Business Leader,Legal,1,M3 Function head,"Legal, Risk & Compliance",11-9199,"Managers, All Other",11-9199.00,True,medium,Legal department heads; no dedicated legal-manager SOC. Alternative: 23-1011 Lawyers
+Platform,Business Leader,Marketing,1,M3 Function head,Marketing,11-2021,Marketing Managers,11-2021.00,True,high,Marketing Managers
+Platform,Business Leader,Operations,1,M3 Function head,Operations & Business Support,11-1021,General and Operations Managers,11-1021.00,True,high,General and Operations Managers
+Platform,Business Leader,Sales,1,M3 Function head,Sales & Account Management,11-2022,Sales Managers,11-2022.00,True,high,Sales Managers
+Platform,Business Leader,Strategy,1,M3 Function head,Strategy & Business Analysis,11-1021,General and Operations Managers,11-1021.00,True,medium,Strategy leaders run cross-functional planning; closest is General and Operations Managers
+Platform,Business Leader,Technology,1,M3 Function head,Software & IT,11-3021,Computer and Information Systems Managers,11-3021.00,True,high,Computer and Information Systems Managers
+Platform,Analyst,Compliance,20,P Professional,"Legal, Risk & Compliance",13-1041,Compliance Officers,13-1041.00,True,high,Compliance Officers
+Platform,Consultant,Compliance,19,P Professional,"Legal, Risk & Compliance",13-1111,Management Analysts,13-1111.00,True,high,Management Analysts (internal consultants)
+Platform,Product Manager,Compliance,15,P Professional,Product & Program Management,13-1199,"Business Operations Specialists, All Other",13-1199.00,True,low,"Product managers in a non-commercial function (data-quality flag); coded as Business Operations Specialists, All Other"
+Platform,Project Manager,Compliance,17,P Professional,Product & Program Management,13-1082,Project Management Specialists,13-1082.00,True,high,Project Management Specialists
+Platform,Analyst,Finance,6,P Professional,Finance & Accounting,13-2051,Financial and Investment Analysts,13-2051.00,True,high,Financial and Investment Analysts
+Platform,Consultant,Finance,24,P Professional,Finance & Accounting,13-1111,Management Analysts,13-1111.00,True,high,Management Analysts (internal consultants)
+Platform,Product Manager,Finance,10,P Professional,Product & Program Management,13-1199,"Business Operations Specialists, All Other",13-1199.00,True,low,"Product managers in a non-commercial function (data-quality flag); coded as Business Operations Specialists, All Other"
+Platform,Project Manager,Finance,17,P Professional,Product & Program Management,13-1082,Project Management Specialists,13-1082.00,True,high,Project Management Specialists
+Platform,Analyst,Human Resources,22,P Professional,Human Resources,13-1071,Human Resources Specialists,13-1071.00,True,medium,Human Resources Specialists (HR analysts are coded here)
+Platform,Consultant,Human Resources,26,P Professional,Human Resources,13-1111,Management Analysts,13-1111.00,True,high,Management Analysts (internal consultants)
+Platform,Product Manager,Human Resources,26,P Professional,Product & Program Management,13-1199,"Business Operations Specialists, All Other",13-1199.00,True,low,"Product managers in a non-commercial function (data-quality flag); coded as Business Operations Specialists, All Other"
+Platform,Project Manager,Human Resources,24,P Professional,Product & Program Management,13-1082,Project Management Specialists,13-1082.00,True,high,Project Management Specialists
+Platform,Analyst,Legal,4,P Professional,"Legal, Risk & Compliance",13-1111,Management Analysts,13-1111.00,True,low,Only 4 legal analysts; no clear SOC. Treated as Management Analysts
+Platform,Attorney,Legal,28,P Professional,"Legal, Risk & Compliance",23-1011,Lawyers,23-1011.00,True,high,Lawyers
+Platform,Paralegal,Legal,20,P Professional,"Legal, Risk & Compliance",23-2011,Paralegals and Legal Assistants,23-2011.00,True,high,Paralegals and Legal Assistants
+Platform,Project Manager,Legal,1,P Professional,Product & Program Management,13-1082,Project Management Specialists,13-1082.00,True,high,Project Management Specialists
+Platform,Analyst,Marketing,14,P Professional,Marketing,13-1161,Market Research Analysts and Marketing Specialists,13-1161.00,True,high,Market Research Analysts and Marketing Specialists
+Platform,Consultant,Marketing,10,P Professional,Marketing,13-1111,Management Analysts,13-1111.00,True,high,Management Analysts (internal consultants)
+Platform,Product Manager,Marketing,9,P Professional,Product & Program Management,11-2021,Marketing Managers,11-2021.00,True,low,No SOC for product managers; commonly coded with Marketing Managers. An IC role here despite the 'manager' SOC title
+Platform,Project Manager,Marketing,15,P Professional,Product & Program Management,13-1082,Project Management Specialists,13-1082.00,True,high,Project Management Specialists
+Platform,Analyst,Operations,23,P Professional,Operations & Business Support,13-1111,Management Analysts,13-1111.00,True,medium,Management Analysts (operations analysis). Alternative: 13-1081 Logisticians
+Platform,Consultant,Operations,19,P Professional,Operations & Business Support,13-1111,Management Analysts,13-1111.00,True,high,Management Analysts (internal consultants)
+Platform,Product Manager,Operations,19,P Professional,Product & Program Management,13-1199,"Business Operations Specialists, All Other",13-1199.00,True,low,"Product managers in a non-commercial function (data-quality flag); coded as Business Operations Specialists, All Other"
+Platform,Project Manager,Operations,18,P Professional,Product & Program Management,13-1082,Project Management Specialists,13-1082.00,True,high,Project Management Specialists
+Platform,Salesperson,Sales,462,P Professional,Sales & Account Management,41-4011,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",41-4011.00,True,medium,"Sales Reps, Technical and Scientific Products: the platform sells technology solutions. Alternative: 41-3091 services sales"
+Platform,Analyst,Strategy,11,P Professional,Strategy & Business Analysis,13-1111,Management Analysts,13-1111.00,True,high,Management Analysts
+Platform,Consultant,Strategy,10,P Professional,Strategy & Business Analysis,13-1111,Management Analysts,13-1111.00,True,high,Management Analysts (internal consultants)
+Platform,Product Manager,Strategy,6,P Professional,Product & Program Management,13-1199,"Business Operations Specialists, All Other",13-1199.00,True,low,"Product managers in a non-commercial function (data-quality flag); coded as Business Operations Specialists, All Other"
+Platform,Project Manager,Strategy,7,P Professional,Product & Program Management,13-1082,Project Management Specialists,13-1082.00,True,high,Project Management Specialists
+Platform,Analyst,Technology,7,P Professional,Software & IT,15-1211,Computer Systems Analysts,15-1211.00,True,high,Computer Systems Analysts
+Platform,Consultant,Technology,9,P Professional,Software & IT,13-1111,Management Analysts,13-1111.00,True,high,Management Analysts (internal consultants)
+Platform,Developer,Technology,103,P Professional,Software & IT,15-1252,Software Developers,15-1252.00,True,high,Software Developers
+Platform,Product Manager,Technology,3,P Professional,Product & Program Management,11-2021,Marketing Managers,11-2021.00,True,low,No SOC for product managers; commonly coded with Marketing Managers. An IC role here despite the 'manager' SOC title
+Platform,Project Manager,Technology,4,P Professional,Product & Program Management,13-1082,Project Management Specialists,13-1082.00,True,high,Project Management Specialists

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Rebuilds every clean file from the raw sources, then runs the checks.
+# Usage (from the repo root):  bash model/run_all.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for s in 01_platform_snapshot 02_platform_crosswalk 03_platform_reprice 04_addon_generator 05_onet_skills 06_checks; do
+  echo "=== $s"
+  python3 "model/scripts/$s.py"
+done
