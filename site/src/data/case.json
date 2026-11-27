@@ -466,6 +466,26 @@
    "item": "HR staffing benchmark",
    "value": "1.98 HR staff per 100 employees",
    "source": "SHRM CHRO benchmarking, 2025 median"
+  },
+  {
+   "item": "Skills and knowledge",
+   "value": "O*NET 31.0 Skills and Knowledge levels (0-7), weighted by headcount",
+   "source": "U.S. Department of Labor, O*NET, CC BY 4.0"
+  },
+  {
+   "item": "Levels of work",
+   "value": "A layer must add a distinct level of work, measured by time span",
+   "source": "Elliott Jaques, Requisite Organization; \"Too Many Management Levels\" (California Management Review, 1965)"
+  },
+  {
+   "item": "Learning evaluation",
+   "value": "Reaction, learning, behavior, results",
+   "source": "Kirkpatrick's four levels"
+  },
+  {
+   "item": "Safe-to-fail pilots",
+   "value": "Small, research-minded tests with a result written in advance that would prove them wrong",
+   "source": "Kegan and Lahey, Immunity to Change"
   }
  ],
  "modeler": {
@@ -1097,5 +1117,312 @@
   "addonEbitda": 2.68,
   "combinedFilled": 1505,
   "hrFamily": 71
+ },
+ "people": {
+  "impact": [
+   {
+    "group": "Add-on: roles removed",
+    "company": "Add-on",
+    "positions": 43,
+    "work": "H",
+    "skills": "L",
+    "manager": "H",
+    "jobSecurity": "H",
+    "what": "Exit with severance and benefits continuation; the most careful communication in the plan."
+   },
+   {
+    "group": "Platform: department leaders whose roles are merged",
+    "company": "Platform",
+    "positions": 19,
+    "work": "H",
+    "skills": "L",
+    "manager": "H",
+    "jobSecurity": "H",
+    "what": "Role ends when two departments become one."
+   },
+   {
+    "group": "Add-on: kept in a consolidated area (new reporting line)",
+    "company": "Add-on",
+    "positions": 43,
+    "work": "M",
+    "skills": "M",
+    "manager": "H",
+    "jobSecurity": "M",
+    "what": "Same job, now inside a platform function: new manager, new systems, colleagues leaving."
+   },
+   {
+    "group": "Add-on: sales (cross-sell software)",
+    "company": "Add-on",
+    "positions": 27,
+    "work": "M",
+    "skills": "M",
+    "manager": "M",
+    "jobSecurity": "L",
+    "what": "Keep their accounts and add a software line to sell."
+   },
+   {
+    "group": "Platform: department leaders who take on a merged team",
+    "company": "Platform",
+    "positions": 17,
+    "work": "H",
+    "skills": "M",
+    "manager": "L",
+    "jobSecurity": "L",
+    "what": "Twice the regional leaders (6-9): less doing, more coaching."
+   },
+   {
+    "group": "Platform: sales (cross-sell devices)",
+    "company": "Platform",
+    "positions": 504,
+    "work": "M",
+    "skills": "M",
+    "manager": "L",
+    "jobSecurity": "L",
+    "what": "Add a hardware line to sell to existing accounts."
+   },
+   {
+    "group": "Platform: teams that absorb add-on work",
+    "company": "Platform",
+    "positions": 276,
+    "work": "M",
+    "skills": "M",
+    "manager": "L",
+    "jobSecurity": "L",
+    "what": "Take over the add-on's finance, HR, IT support, marketing and office work."
+   },
+   {
+    "group": "Platform: regional leaders with a new department leader",
+    "company": "Platform",
+    "positions": 55,
+    "work": "L",
+    "skills": "L",
+    "manager": "H",
+    "jobSecurity": "L",
+    "what": "Same team and work, a new manager above them."
+   },
+   {
+    "group": "Platform: everyone else",
+    "company": "Platform",
+    "positions": 334,
+    "work": "L",
+    "skills": "L",
+    "manager": "L",
+    "jobSecurity": "L",
+    "what": "Little change beyond the announcement."
+   },
+   {
+    "group": "Add-on: protected capability (new owner, same work)",
+    "company": "Add-on",
+    "positions": 187,
+    "work": "L",
+    "skills": "L",
+    "manager": "L",
+    "jobSecurity": "L",
+    "what": "The work the fund bought: new owner and policies, same day-to-day."
+   }
+  ],
+  "knowledge": {
+   "addonAhead": [
+    {
+     "area": "Physics",
+     "platform": 0.83,
+     "addon": 1.64,
+     "gap": 0.81
+    },
+    {
+     "area": "Mechanical",
+     "platform": 1.57,
+     "addon": 2.34,
+     "gap": 0.77
+    },
+    {
+     "area": "Engineering and Technology",
+     "platform": 2.55,
+     "addon": 3.17,
+     "gap": 0.62
+    },
+    {
+     "area": "Design",
+     "platform": 2.37,
+     "addon": 2.82,
+     "gap": 0.45
+    },
+    {
+     "area": "Computers and Electronics",
+     "platform": 4.14,
+     "addon": 4.53,
+     "gap": 0.39
+    }
+   ],
+   "platformAhead": [
+    {
+     "area": "Sales and Marketing",
+     "platform": 3.91,
+     "addon": 2.77,
+     "gap": -1.14
+    },
+    {
+     "area": "Customer and Personal Service",
+     "platform": 4.65,
+     "addon": 3.97,
+     "gap": -0.69
+    },
+    {
+     "area": "Psychology",
+     "platform": 2.77,
+     "addon": 2.1,
+     "gap": -0.67
+    },
+    {
+     "area": "Sociology and Anthropology",
+     "platform": 2.07,
+     "addon": 1.57,
+     "gap": -0.5
+    },
+    {
+     "area": "Law and Government",
+     "platform": 2.52,
+     "addon": 2.04,
+     "gap": -0.48
+    }
+   ]
+  },
+  "shared": [
+   {
+    "area": "Back office",
+    "positions": 17,
+    "same": 9,
+    "share": 0.5294
+   },
+   {
+    "area": "Business support",
+    "positions": 29,
+    "same": 20,
+    "share": 0.6897
+   },
+   {
+    "area": "IT infrastructure & support",
+    "positions": 19,
+    "same": 3,
+    "share": 0.1579
+   },
+   {
+    "area": "Leadership",
+    "positions": 6,
+    "same": 6,
+    "share": 1.0
+   },
+   {
+    "area": "Marketing & customer service",
+    "positions": 15,
+    "same": 10,
+    "share": 0.6667
+   },
+   {
+    "area": "Sales coverage",
+    "positions": 27,
+    "same": 16,
+    "share": 0.5926
+   }
+  ],
+  "teachers": [
+   {
+    "role": "Accountants and Auditors",
+    "n": 2,
+    "group": "Back office"
+   },
+   {
+    "role": "Compliance Officers",
+    "n": 1,
+    "group": "Back office"
+   },
+   {
+    "role": "Financial Managers",
+    "n": 1,
+    "group": "Back office"
+   },
+   {
+    "role": "Human Resources Specialists",
+    "n": 1,
+    "group": "Back office"
+   },
+   {
+    "role": "Business Operations Specialists, All Other",
+    "n": 3,
+    "group": "Business support"
+   },
+   {
+    "role": "Executive Secretaries and Executive Administrative Assistants",
+    "n": 1,
+    "group": "Business support"
+   },
+   {
+    "role": "Facilities Managers",
+    "n": 1,
+    "group": "Business support"
+   },
+   {
+    "role": "First-Line Supervisors of Office and Administrative Support Workers",
+    "n": 1,
+    "group": "Business support"
+   },
+   {
+    "role": "General and Operations Managers",
+    "n": 6,
+    "group": "Business support"
+   },
+   {
+    "role": "Management Analysts",
+    "n": 3,
+    "group": "Business support"
+   },
+   {
+    "role": "Managers, All Other",
+    "n": 3,
+    "group": "Business support"
+   },
+   {
+    "role": "Computer Network Architects",
+    "n": 3,
+    "group": "IT infrastructure & support"
+   },
+   {
+    "role": "Computer Systems Analysts",
+    "n": 3,
+    "group": "IT infrastructure & support"
+   },
+   {
+    "role": "Computer User Support Specialists",
+    "n": 2,
+    "group": "IT infrastructure & support"
+   },
+   {
+    "role": "Information Security Analysts",
+    "n": 1,
+    "group": "IT infrastructure & support"
+   },
+   {
+    "role": "Network and Computer Systems Administrators",
+    "n": 1,
+    "group": "IT infrastructure & support"
+   },
+   {
+    "role": "Market Research Analysts and Marketing Specialists",
+    "n": 4,
+    "group": "Marketing & customer service"
+   },
+   {
+    "role": "Marketing Managers",
+    "n": 4,
+    "group": "Marketing & customer service"
+   }
+  ],
+  "layerSignals": {
+   "Department leaders outside Sales": 36,
+   "Of them, with exactly 3 direct reports": 36,
+   "Their direct reports who are themselves managers": 108,
+   "Their direct reports in total": 108,
+   "Management layers above the front line": 4
+  }
  }
 }

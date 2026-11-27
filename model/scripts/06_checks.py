@@ -135,6 +135,19 @@ check("Scenario B: merged department leaders run 6-9 regional leaders (McKinsey 
       scen.loc["B", "dept_leader_span_min"] >= 6 and scen.loc["B", "dept_leader_span_max"] <= 9,
       f"{scen.loc['B', 'dept_leader_span_min']}-{scen.loc['B', 'dept_leader_span_max']}")
 
+# ---- People side (step 10) ----------------------------------------------------------
+imp = pd.read_csv(OUTD / "change_impact.csv")
+filled_total = int(pd.read_csv(CLEAN / "platform_positions_priced.csv").filled.sum()
+                   + pd.read_csv(CLEAN / "addon_positions.csv").filled.sum())
+check("People: change impact covers every filled position exactly once", imp.positions.sum() == filled_total,
+      f"{imp.positions.sum()} vs {filled_total}")
+check("People: removed groups match scenario B's filled removals",
+      int(imp[imp.group.isin(["Add-on: roles removed", "Platform: department leaders whose roles are merged"])].positions.sum())
+      == int(scen.loc["B", "filled_removed"]))
+kg = pd.read_csv(OUTD / "knowledge_gap.csv")
+check("People: all 33 O*NET knowledge areas scored for both companies", len(kg) == 33 and kg[["platform_level", "addon_level"]].notna().all().all())
+check("People: knowledge levels within O*NET's 0-7 scale", kg[["platform_level", "addon_level"]].stack().between(0, 7).all())
+
 # ---- Report --------------------------------------------------------------------------
 w = max(len(n) for n, _, _ in results)
 for n, ok, d in results:

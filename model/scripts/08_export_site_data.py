@@ -174,6 +174,10 @@ case = {
         {"item": "Ramp to full savings", "value": "40% / 80% / 100% over three years", "source": "BCG: 70% of buyers need 2-3 years; average 2.8"},
         {"item": "Span ranges", "value": "Player/coach 3-5, coach 6-7, supervisor 8-10, facilitator 11-15", "source": "McKinsey, How to identify the right spans of control"},
         {"item": "HR staffing benchmark", "value": "1.98 HR staff per 100 employees", "source": "SHRM CHRO benchmarking, 2025 median"},
+        {"item": "Skills and knowledge", "value": "O*NET 31.0 Skills and Knowledge levels (0-7), weighted by headcount", "source": "U.S. Department of Labor, O*NET, CC BY 4.0"},
+        {"item": "Levels of work", "value": "A layer must add a distinct level of work, measured by time span", "source": "Elliott Jaques, Requisite Organization; \"Too Many Management Levels\" (California Management Review, 1965)"},
+        {"item": "Learning evaluation", "value": "Reaction, learning, behavior, results", "source": "Kirkpatrick's four levels"},
+        {"item": "Safe-to-fail pilots", "value": "Small, research-minded tests with a result written in advance that would prove them wrong", "source": "Kegan and Lahey, Immunity to Change"},
     ],
 }
 # ---- scenario modeler inputs: everything the browser needs to recompute any lever mix
@@ -248,6 +252,28 @@ case["modeler"] = {
     "addonEbitda": float(piv.loc["EBITDA (approx.)", "Add-on"]),
     "combinedFilled": int(plat_all.filled.sum() + add_all.filled.sum()),
     "hrFamily": int(((plat_all.job_family == "Human Resources") & plat_all.filled).sum() + ((add_all.job_family == "Human Resources") & add_all.filled).sum()),
+}
+# ---- people side (step 10)
+imp = pd.read_csv(OUTP / "change_impact.csv")
+kg = pd.read_csv(OUTP / "knowledge_gap.csv")
+sh = pd.read_csv(OUTP / "shared_occupations.csv")
+sig = pd.read_csv(OUTP / "layer_signals.csv")
+sposB = pd.read_csv(OUTP / "scenario_positions.csv", dtype={"desk_id": str})
+goneB = set(sposB[sposB.in_B & (sposB.company == "Add-on")].desk_id)
+dm = dmap.copy(); dm["desk_id"] = dm.desk_id.astype(str)
+kept = dm[~dm.desk_id.isin(goneB) & dm.role_group.isin(["Back office", "IT infrastructure & support",
+                                                        "Marketing & customer service", "Business support"])]
+case["people"] = {
+    "impact": [{"group": r.group, "company": r.company, "positions": int(r.positions), "work": r.work, "skills": r.skills,
+                "manager": r.manager, "jobSecurity": r.job_security, "what": r.what_changes} for r in imp.itertuples()],
+    "knowledge": {"addonAhead": [{"area": r.knowledge_area, "platform": round(r.platform_level, 2), "addon": round(r.addon_level, 2),
+                                  "gap": round(r.gap_addon_minus_platform, 2)} for r in kg.head(5).itertuples()],
+                  "platformAhead": [{"area": r.knowledge_area, "platform": round(r.platform_level, 2), "addon": round(r.addon_level, 2),
+                                     "gap": round(r.gap_addon_minus_platform, 2)} for r in kg.tail(5).iloc[::-1].itertuples()]},
+    "shared": [{"area": r.area, "positions": int(r.addon_positions), "same": int(r.same_occupation_at_platform),
+                "share": round(r.share, 4)} for r in sh.itertuples()],
+    "teachers": [{"role": t, "n": int(n), "group": g} for (g, t), n in kept.groupby(["role_group", "soc_title"]).size().items()],
+    "layerSignals": {r.signal: int(r.value) for r in sig.itertuples()},
 }
 (DEST / "case.json").write_text(json.dumps(case, indent=1))
 print("wrote", DEST / "case.json")

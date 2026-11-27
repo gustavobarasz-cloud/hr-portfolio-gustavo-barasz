@@ -48,3 +48,7 @@ Scenario C: retention pool under 2% of purchase price (WTW),True,1.33%
 Scenarios: no protected capability role removed in any scenario,True,187 protected roles
 Scenario B: within 10% of the synergy target (the medium case),True,103%
 Scenario B: merged department leaders run 6-9 regional leaders (McKinsey coach/supervisor),True,6-9
+People: change impact covers every filled position exactly once,True,1505 vs 1505
+People: removed groups match scenario B's filled removals,True,
+People: all 33 O*NET knowledge areas scored for both companies,True,
+People: knowledge levels within O*NET's 0-7 scale,True,

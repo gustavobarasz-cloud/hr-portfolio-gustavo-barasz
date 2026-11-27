@@ -154,7 +154,7 @@ details.numbers td.r, details.numbers th.r { text-align: right; }
 
 .compare-cards { display: none; }
 @media (max-width: 700px) {
-  .compare-wrap { display: none; }
+  .compare-wrap.scen { display: none; }
   .compare-cards { display: grid; gap: 1rem; margin-top: 2rem; }
   .scard { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; }
   .scard.rec { border: 2px solid var(--accent); }
@@ -219,3 +219,49 @@ details.numbers td.r, details.numbers th.r { text-align: right; }
   .modeler-mini { display: block; position: sticky; bottom: 0; z-index: 2; margin: 0 -1rem; padding: 0.7rem 1rem; background: var(--ink); color: #fff; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
   .lever-now { flex-direction: column; gap: 0.25rem; }
 }
+
+/* Change impact map */
+.impact-wrap { overflow-x: auto; }
+.impact { border-collapse: separate; border-spacing: 0 3px; width: 100%; min-width: 620px; font-size: 0.9rem; }
+.impact thead th { text-align: left; font-weight: 600; font-size: 0.82rem; padding: 0 0.5rem 0.4rem; border-bottom: 2px solid var(--ink); }
+.impact tbody th { text-align: left; font-weight: 600; padding: 0.55rem 0.75rem 0.55rem 0; vertical-align: top; width: 42%; }
+.impact tbody th .co-dot { margin-right: 0.45rem; }
+.impact-what { display: block; font-weight: 400; color: var(--slate); font-size: 0.82rem; margin-top: 0.15rem; }
+.impact td { padding: 0.55rem 0.5rem; text-align: center; vertical-align: middle; }
+.impact td.num { font-variant-numeric: tabular-nums; text-align: right; padding-right: 1rem; }
+.impact th.r, .impact td.r { text-align: right; }
+.lvl { font-size: 0.8rem; border-left: 2px solid var(--paper); }
+.lvl-L { background: #eef1f5; color: var(--slate); }
+.lvl-M { background: #c3cad6; color: var(--ink); }
+.lvl-H { background: #3b4352; color: #fff; font-weight: 600; }
+.flag-box { border: 1px solid var(--rule); border-left: 3px solid var(--ink); background: var(--surface); padding: 1rem 1.1rem; border-radius: 0 6px 6px 0; margin: 1.5rem 0; max-width: var(--measure); font-size: 0.95rem; }
+.flag-box b { display: block; margin-bottom: 0.25rem; }
+
+ul.tight { padding-left: 1.1rem; margin: 0 0 1rem; }
+ul.tight li { margin-bottom: 0.5rem; max-width: var(--measure); }
+.compare.learn { min-width: 760px; }
+.compare.learn tbody th { width: 16%; }
+.compare.learn td { font-size: 0.88rem; line-height: 1.45; }
+
+/* Playbook */
+.principles { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.principles li { padding: 1rem 1.25rem 1rem 0; border-bottom: 1px solid var(--rule); font-size: 0.95rem; color: var(--slate); }
+.principles b { display: block; color: var(--ink); }
+.phase { border-top: 1px solid var(--rule); padding: 3.5rem 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 3rem; }
+.phase-head h2 { margin-bottom: 0.5rem; }
+.phase-q { font-family: var(--serif); font-size: 1.2rem; color: var(--slate); line-height: 1.4; margin: 0; }
+.phase-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+.phase-body h3 { font-family: var(--sans); font-size: 0.9rem; font-weight: 600; margin: 0 0 0.6rem; }
+.phase-body ul { padding-left: 1.1rem; margin: 0; font-size: 0.93rem; }
+.phase-body li { margin-bottom: 0.5rem; }
+.phase-body ul.links { list-style: none; padding: 0; }
+.origin { margin: 1.25rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--rule); font-size: 0.88rem; color: var(--slate); }
+.origin b { display: block; color: var(--ink); font-size: 0.82rem; margin-bottom: 0.2rem; }
+@media (max-width: 1000px) {
+  .phase { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 2.5rem 0; }
+  .phase-body { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
+.protocol { list-style: none; padding: 0; margin: 0; max-width: 52rem; }
+.protocol li { display: grid; grid-template-columns: 6rem 11rem minmax(0, 1fr); gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); font-size: 0.95rem; }
+.protocol-t { color: var(--slate); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .protocol li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }
