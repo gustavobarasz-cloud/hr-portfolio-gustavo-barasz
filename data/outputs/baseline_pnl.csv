@@ -1,0 +1,25 @@
+company,line,value,basis
+Platform,Revenue,343.91,1205 filled positions x peer median revenue/employee $285K
+Platform,Cost of revenue,90.21,1 - peer median gross margin 73.8%
+Platform,Gross profit,253.7,
+Platform,R&D,63.55,peer median 18.5% of revenue
+Platform,"Sales, general & administrative",131.1,peer median 38.1% of revenue
+Platform,Core operating income,59.05,built from line medians (17.2%); peer median core margin 14.2%
+Platform,Depreciation & amortization,14.27,peer median 4.2% of revenue
+Platform,EBITDA (approx.),73.32,core operating income + D&A
+Platform,Total cost base,284.86,revenue - core operating income
+Platform,"People cost, fully loaded",231.69,modeled base pay $162.6M x 1.4245 (BLS ECEC Jun 2025)
+Platform,People cost as % of cost base,0.8134,check: should be well under 100%
+Platform,People cost as % of revenue,0.6737,
+Add-on,Revenue,169.47,300 filled positions x peer median revenue/employee $565K
+Add-on,Cost of revenue,87.21,1 - peer median gross margin 48.5%
+Add-on,Gross profit,82.26,
+Add-on,R&D,24.67,peer median 14.6% of revenue
+Add-on,"Sales, general & administrative",58.13,peer median 34.3% of revenue
+Add-on,Core operating income,-0.54,built from line medians (-0.3%); peer median core margin -2.7%
+Add-on,Depreciation & amortization,3.22,peer median 1.9% of revenue
+Add-on,EBITDA (approx.),2.68,core operating income + D&A
+Add-on,Total cost base,170.01,revenue - core operating income
+Add-on,"People cost, fully loaded",52.97,modeled base pay $37.2M x 1.4245 (BLS ECEC Jun 2025)
+Add-on,People cost as % of cost base,0.3116,check: should be well under 100%
+Add-on,People cost as % of revenue,0.3125,

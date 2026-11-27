@@ -22,3 +22,10 @@ Add-on: pay equals market point,True,
 Add-on: managers are exactly the positions with reports,True,
 Crosswalk covers every platform job x function,True,
 Skills: every occupation has all 35 O*NET skills,True,81/81
+Peers: revenue - cost of revenue = gross profit (each 10-K),True,max diff $0.10M
+Peers: gross profit - operating expenses = operating income,True,max diff $0.10M
+Peers: five per side,True,"{'platform': 5, 'addon': 5}"
+P&L Platform: gross profit = revenue - cost of revenue,True,
+P&L Platform: people cost below total cost base,True,81.3%
+P&L Add-on: gross profit = revenue - cost of revenue,True,
+P&L Add-on: people cost below total cost base,True,31.2%

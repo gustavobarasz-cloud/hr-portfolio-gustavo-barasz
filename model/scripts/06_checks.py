@@ -80,6 +80,21 @@ socs = set(p.soc_code) | set(a.soc_code)
 check("Skills: every occupation has all 35 O*NET skills", all(per.get(s, 0) == 35 for s in socs),
       f"{sum(per.get(s,0)==35 for s in socs)}/{len(socs)}")
 
+# ---- Peer benchmarks and P&L ---------------------------------------------------------
+peers = pd.read_csv(ROOT / "data/raw/sec/peer_financials_10k.csv")
+inc = peers[peers.include == "yes"]
+gp_check = (inc.revenue_musd - inc.cost_of_revenue_musd - inc.gross_profit_musd).abs().max()
+check("Peers: revenue - cost of revenue = gross profit (each 10-K)", gp_check <= 0.15, f"max diff ${gp_check:.2f}M")
+op = inc.gross_profit_musd - inc.total_operating_expenses_musd - inc.operating_income_musd
+check("Peers: gross profit - operating expenses = operating income", op.abs().max() <= 0.15, f"max diff ${op.abs().max():.2f}M")
+check("Peers: five per side", (inc.side.value_counts() == 5).all(), str(inc.side.value_counts().to_dict()))
+pnl = pd.read_csv(ROOT / "data/outputs/baseline_pnl.csv").pivot(index="line", columns="company", values="value")
+for co in ["Platform", "Add-on"]:
+    c = pnl[co]
+    check(f"P&L {co}: gross profit = revenue - cost of revenue", abs(c["Revenue"] - c["Cost of revenue"] - c["Gross profit"]) < 0.05)
+    check(f"P&L {co}: people cost below total cost base", c["People cost, fully loaded"] < c["Total cost base"],
+          f"{c['People cost as % of cost base']:.1%}")
+
 # ---- Report --------------------------------------------------------------------------
 w = max(len(n) for n, _, _ in results)
 for n, ok, d in results:
