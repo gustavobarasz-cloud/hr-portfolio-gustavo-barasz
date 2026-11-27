@@ -7,3 +7,6 @@ for s in 01_platform_snapshot 02_platform_crosswalk 03_platform_reprice 04_addon
   echo "=== $s"
   python3 "model/scripts/$s.py"
 done
+# The website's scenario modeler must reproduce scenarios A, B and C exactly.
+echo "=== site modeler check"
+(cd site && node --experimental-strip-types --no-warnings scripts/test-modeler.ts)

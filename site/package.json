@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test:modeler": "node --experimental-strip-types --no-warnings scripts/test-modeler.ts"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.0",

@@ -244,14 +244,15 @@ SCENARIOS = {
 # ---------------------------------------------------------------- 3-4. money per position
 pos = pd.concat([
     addon.assign(company="Add-on", tenure=ADDON_TENURE_YEARS, title=addon.soc_title)[
-        ["desk_id", "company", "function", "level", "lvl", "soc_code", "title", "base_pay_2025", "filled", "tenure", "is_manager"]],
+        ["desk_id", "company", "function", "job_family", "level", "lvl", "soc_code", "title", "base_pay_2025", "filled", "tenure", "is_manager"]],
     plat.assign(company="Platform", tenure=plat.tenure_years.fillna(PLATFORM_TENURE_FALLBACK), title=plat.job_name)[
-        ["desk_id", "company", "function", "level", "lvl", "soc_code", "title", "base_pay_2025", "filled", "tenure", "is_manager"]],
+        ["desk_id", "company", "function", "job_family", "level", "lvl", "soc_code", "title", "base_pay_2025", "filled", "tenure", "is_manager"]],
 ])
 pos["desk_id"] = pos.desk_id.astype(str)
 pos["sev_weeks"] = (pos.lvl.map(SEV_WEEKS_PER_YEAR) * pos.tenure).clip(SEV_MIN_WEEKS, SEV_MAX_WEEKS)
 pos["run_rate"] = pos.base_pay_2025 * LOAD * pos.filled / 1e6
 pos["severance"] = pos.base_pay_2025 * pos.sev_weeks / 52 * pos.filled / 1e6
+pos["hr_filled"] = ((pos.job_family == "Human Resources") & pos.filled).astype(int)
 pos["benefits_cont"] = pos.base_pay_2025 * (LOAD - 1) * BENEFIT_MONTHS / 12 * pos.filled / 1e6
 pos = pos.set_index(["company", "desk_id"])
 
@@ -267,7 +268,7 @@ for lever in LEVER_ORDER:
         opt_rows.append({"lever": lever, "company": LEVER_COMPANY[lever], "setting": setting,
                          "positions": len(s), "filled": int(s.filled.sum()),
                          "run_rate_musd": s.run_rate.sum(), "severance_musd": s.severance.sum(),
-                         "benefits_cont_musd": s.benefits_cont.sum(),
+                         "benefits_cont_musd": s.benefits_cont.sum(), "hr_removed": int(s.hr_filled.sum()),
                          "roles": "; ".join(f"{t} ({n})" for t, n in s.title.value_counts().items())})
 options = pd.DataFrame(opt_rows)
 options.to_csv(OUT / "lever_options.csv", index=False, float_format="%.4f")
@@ -299,7 +300,26 @@ prio.loc[prio.soc_code.isin(["41-9031", "17-2061", "17-2071", "17-2072"]), "rank
 prio.loc[prio.soc_code.isin(["15-1252", "15-1221"]), "rank_key"] = 4
 prio = prio.sort_values(["rank_key", "base_pay_2025", "desk_id"], ascending=[True, False, True])
 
-hr_family_platform = int(((plat.job_family == "Human Resources") & plat.filled).sum())
+# Export the top of the ranking so the site's scenario modeler can recompute the pool for any lever mix.
+# Only the Leadership lever ever removes a ranked person (checked here); settings are nested, so the
+# first setting that removes someone is enough.
+LEAD_ORDER = ["Off", "Light", "Medium", "Full"]
+other_full = {str(i) for l in LEVER_ORDER if l != "Leadership" for st in lev[l] for i in lev[l][st]}
+top = prio.head(60).copy()
+assert not (set(top.desk_id.astype(str)) & other_full), "a retention recipient is removed by a non-leadership lever"
+for a_, b_ in zip(LEAD_ORDER, LEAD_ORDER[1:]):
+    assert set(lev["Leadership"][a_]) <= set(lev["Leadership"][b_]), "leadership settings are not nested"
+def removed_at(i):
+    for k, st in enumerate(LEAD_ORDER):
+        if i in set(lev["Leadership"][st]):
+            return k
+    return None
+top["award_musd"] = top.base_pay_2025 * top.level.eq("E1 Executive").map({True: RETENTION_PCT_CEO, False: RETENTION_PCT}) / 1e6
+top["leadership_removed_at"] = top.desk_id.map(removed_at)
+top[["desk_id", "soc_title", "level", "award_musd", "leadership_removed_at"]].to_csv(OUT / "retention_ranking.csv", index=False, float_format="%.6f")
+
+hr_family_all = int(((plat.job_family == "Human Resources") & plat.filled).sum()
+                    + ((addon.job_family == "Human Resources") & addon.filled).sum())
 combined_filled = int(plat.filled.sum() + addon.filled.sum())
 
 sc_rows = []
@@ -339,7 +359,7 @@ for k, sc in SCENARIOS.items():
             t = yr - 1 + (one_time - cum) / (r * run_rate)
         cum += r * run_rate
 
-    hr_addon_left = int(((addon.job_family == "Human Resources") & ~addon.desk_id.astype(str).isin(removed_addon)).sum())
+    hr_left = hr_family_all - int(s.hr_filled.sum())
     heads_after = combined_filled - int(s.filled.sum())
     sc_rows.append({
         "scenario": k, "name": sc["name"], **{f"lever: {l}": sc["settings"][l] for l in LEVER_ORDER},
@@ -360,7 +380,7 @@ for k, sc in SCENARIOS.items():
         "function_head_span_min": int(fh_spans.min()), "function_head_span_max": int(fh_spans.max()),
         "dept_leader_span_min": int(dl_spans.min()), "dept_leader_span_max": int(dl_spans.max()),
         "regional_leaders_span_2_or_less": int(rl_spans.between(1, 2).sum()),
-        "hr_per_100_after": (hr_family_platform + hr_addon_left) / heads_after * 100,
+        "hr_per_100_after": hr_left / heads_after * 100,
         "hr_benchmark_per_100": SHRM_HR_PER_100,
     })
 

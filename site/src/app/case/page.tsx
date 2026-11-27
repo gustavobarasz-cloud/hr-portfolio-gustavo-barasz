@@ -6,6 +6,8 @@ import InView from "@/components/InView";
 import Co from "@/components/Co";
 import RoleGroups from "@/components/charts/RoleGroups";
 import ScenarioBars from "@/components/charts/ScenarioBars";
+import ScenarioModeler from "@/components/ScenarioModeler";
+import type { ModelerData } from "@/lib/modeler";
 import { fmtInt, fmtM, fmtPct, fmtX } from "@/lib/format";
 
 export const metadata: Metadata = { title: "The case" };
@@ -66,7 +68,7 @@ export default function CasePage() {
           makes sense if the combined company saves {fmtM(c.target)} a year. Three integration scenarios test how much of that the
           workforce can deliver, at what one-time cost, and without cutting what the fund bought.
         </p>
-        <p><a href="/method/">How every number here was built</a></p>
+        <p><a href="#modeler">Build your own scenario</a> · <a href="/method/">How every number here was built</a></p>
       </section>
 
       <Block id="buys" title="Start with what the deal buys"
@@ -168,6 +170,17 @@ export default function CasePage() {
           &ldquo;B gets to the target without touching anything the fund paid for. C saves more on paper, but it cuts the sellers and a
           quarter of the business, and that&apos;s where synergies leak back out.&rdquo;
         </div>
+      </section>
+
+      <section className="case-full" id="modeler" aria-labelledby="modeler-h">
+        <h2 id="modeler-h">Build your own scenario</h2>
+        <p style={{ maxWidth: "var(--measure)" }}>
+          Start from A, B or C and change any lever. Savings, one-time costs, payback and the org-chart effects recalculate from the
+          same role lists and assumptions as the scenarios above.
+        </p>
+        <ScenarioModeler data={c.modeler as ModelerData} target={c.target} price={c.price} combinedEbitda={c.combinedEbitda}
+          addonPositions={c.addonPositions} recommended={c.recommended}
+          scenarioNames={Object.fromEntries(c.scenarios.map((s) => [s.id, s.name]))} />
       </section>
 
       <section className="case-full" aria-labelledby="assume">

@@ -16,6 +16,7 @@ export default function Home() {
           A workforce analytics and organization design case by Gustavo Barasz, built from public data.
         </p>
         <p><a href="/case/">Read the case and the recommendation</a></p>
+        <p><a href="/case/#modeler">Try the scenario modeler</a></p>
         <p><a href="/method/">See how it was built, step by step</a></p>
       </section>
     </div>

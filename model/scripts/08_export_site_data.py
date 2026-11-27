@@ -176,5 +176,78 @@ case = {
         {"item": "HR staffing benchmark", "value": "1.98 HR staff per 100 employees", "source": "SHRM CHRO benchmarking, 2025 median"},
     ],
 }
+# ---- scenario modeler inputs: everything the browser needs to recompute any lever mix
+LEVER_TEXT = {
+    "Leadership": {
+        "what": "Add-on leaders whose jobs the platform's executives already do",
+        "Off": "Every add-on leader stays.",
+        "Light": "Finance and HR heads go; the platform's CFO and CHRO take over.",
+        "Medium": "Also the marketing and IT heads. The CEO stays to run the device business.",
+        "Full": "Also the CEO and the sales head. A platform executive runs the device business.",
+    },
+    "Back office": {
+        "what": "Add-on finance, HR and legal staff",
+        "Off": "The add-on keeps its own back office.",
+        "Light": "Analysts, a clerk, a lawyer, one finance manager and one HR specialist move to platform shared services.",
+        "Medium": "Also 3 accountants, an HR specialist and both trainers. Kept: 2 cost accountants, an on-site HR partner, a finance manager, compliance.",
+        "Full": "Only cost accounting and the compliance officer stay.",
+    },
+    "IT infrastructure & support": {
+        "what": "Help desk and infrastructure staff (device software developers are protected)",
+        "Off": "The add-on keeps its own IT team.",
+        "Light": "5 of 7 help-desk roles join the platform's service desk; 2 stay on site.",
+        "Medium": "Also network support, a systems administrator and the database administrator.",
+        "Full": "Also network architects and systems analysts: the platform runs all infrastructure.",
+    },
+    "Marketing & customer service": {
+        "what": "Add-on marketing, communications and customer service",
+        "Off": "Marketing and customer service stay separate.",
+        "Medium": "PR and 2 marketing specialists merge into platform marketing; customer service joins the platform desk. Product marketing stays.",
+        "Full": "Also 2 marketing managers and 2 more specialists. Device marketing runs from the platform.",
+    },
+    "Business support": {
+        "what": "Office, admin and internal analyst roles",
+        "Off": "Office and admin support stay as they are.",
+        "Light": "Clerks, data entry and one executive assistant.",
+        "Medium": "Also the admin services manager, 3 management analysts, 2 business specialists and a secretary.",
+        "Full": "Also 3 more analysts, 3 more specialists, an executive assistant and 2 operations managers.",
+    },
+    "Sales coverage": {
+        "what": "Sellers who cover the same accounts as the platform",
+        "Off": "Every seller stays: cross-selling needs them.",
+        "Full": "2 sales managers and 2 sellers on shared accounts go. Revenue risk.",
+    },
+    "Platform layers": {
+        "what": "The platform's department leaders, most with only 3 direct reports",
+        "Off": "The org chart stays as it is.",
+        "Medium": "Department leaders merge in pairs: each runs 6-9 regional leaders.",
+        "Full": "Also regional leaders with only 2 reports merge in pairs.",
+    },
+}
+rank = pd.read_csv(OUTP / "retention_ranking.csv")
+plat_all = pd.read_csv(ROOT / "data/clean/platform_positions_priced.csv")
+add_all = pd.read_csv(ROOT / "data/clean/addon_positions.csv")
+span_by_platform_setting = {}
+for r in scen.to_dict("records"):
+    span_by_platform_setting[r["lever: Platform layers"]] = {
+        "deptLeader": [int(r["dept_leader_span_min"]), int(r["dept_leader_span_max"])],
+        "functionHead": [int(r["function_head_span_min"]), int(r["function_head_span_max"])]}
+case["modeler"] = {
+    "levers": [{"lever": l, "company": opts[opts.lever == l].company.iloc[0], "what": LEVER_TEXT[l]["what"],
+                "options": [{"setting": r.setting, "text": LEVER_TEXT[l][r.setting], "positions": int(r.positions),
+                             "filled": int(r.filled), "hrRemoved": int(r.hr_removed), "runRate": round(r.run_rate_musd, 6),
+                             "severance": round(r.severance_musd + r.benefits_cont_musd, 6), "roles": r.roles}
+                            for r in opts[opts.lever == l].itertuples()]} for l in LEVERS],
+    "retention": {"counts": [15, 25, 40], "ranking": [
+        {"award": round(r.award_musd, 6), "removedAt": None if pd.isna(r.leadership_removed_at) else int(r.leadership_removed_at)}
+        for r in rank.itertuples()], "leadershipOrder": ["Off", "Light", "Medium", "Full"]},
+    "presets": [{"id": r["scenario"], "settings": {l: r[f"lever: {l}"] for l in LEVERS},
+                 "retentionCount": int(r["retention_recipients"])} for r in scen.to_dict("records")],
+    "spans": span_by_platform_setting,
+    "otherX": 0.5, "ramp": [0.4, 0.8, 1.0],
+    "addonEbitda": float(piv.loc["EBITDA (approx.)", "Add-on"]),
+    "combinedFilled": int(plat_all.filled.sum() + add_all.filled.sum()),
+    "hrFamily": int(((plat_all.job_family == "Human Resources") & plat_all.filled).sum() + ((add_all.job_family == "Human Resources") & add_all.filled).sum()),
+}
 (DEST / "case.json").write_text(json.dumps(case, indent=1))
 print("wrote", DEST / "case.json")

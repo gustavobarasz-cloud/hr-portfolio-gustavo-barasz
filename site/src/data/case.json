@@ -361,7 +361,7 @@
     9
    ],
    "regionalSpan2": 36,
-   "hrPer100": 4.57
+   "hrPer100": 4.44
   },
   {
    "id": "C",
@@ -416,7 +416,7 @@
     8
    ],
    "regionalSpan2": 6,
-   "hrPer100": 4.63
+   "hrPer100": 4.49
   }
  ],
  "recommended": "B",
@@ -467,5 +467,635 @@
    "value": "1.98 HR staff per 100 employees",
    "source": "SHRM CHRO benchmarking, 2025 median"
   }
- ]
+ ],
+ "modeler": {
+  "levers": [
+   {
+    "lever": "Leadership",
+    "company": "Add-on",
+    "what": "Add-on leaders whose jobs the platform's executives already do",
+    "options": [
+     {
+      "setting": "Off",
+      "text": "Every add-on leader stays.",
+      "positions": 0,
+      "filled": 0,
+      "hrRemoved": 0,
+      "runRate": 0.0,
+      "severance": 0.0,
+      "roles": ""
+     },
+     {
+      "setting": "Light",
+      "text": "Finance and HR heads go; the platform's CFO and CHRO take over.",
+      "positions": 2,
+      "filled": 2,
+      "hrRemoved": 1,
+      "runRate": 0.8882,
+      "severance": 0.1837,
+      "roles": "Financial Managers (1); Human Resources Managers (1)"
+     },
+     {
+      "setting": "Medium",
+      "text": "Also the marketing and IT heads. The CEO stays to run the device business.",
+      "positions": 4,
+      "filled": 4,
+      "hrRemoved": 1,
+      "runRate": 1.7985,
+      "severance": 0.3719,
+      "roles": "Financial Managers (1); Human Resources Managers (1); Marketing Managers (1); Computer and Information Systems Managers (1)"
+     },
+     {
+      "setting": "Full",
+      "text": "Also the CEO and the sales head. A platform executive runs the device business.",
+      "positions": 6,
+      "filled": 6,
+      "hrRemoved": 1,
+      "runRate": 2.9914,
+      "severance": 0.6187,
+      "roles": "Financial Managers (1); Human Resources Managers (1); Marketing Managers (1); Computer and Information Systems Managers (1); Chief Executives (1); Sales Managers (1)"
+     }
+    ]
+   },
+   {
+    "lever": "Back office",
+    "company": "Add-on",
+    "what": "Add-on finance, HR and legal staff",
+    "options": [
+     {
+      "setting": "Off",
+      "text": "The add-on keeps its own back office.",
+      "positions": 0,
+      "filled": 0,
+      "hrRemoved": 0,
+      "runRate": 0.0,
+      "severance": 0.0,
+      "roles": ""
+     },
+     {
+      "setting": "Light",
+      "text": "Analysts, a clerk, a lawyer, one finance manager and one HR specialist move to platform shared services.",
+      "positions": 6,
+      "filled": 6,
+      "hrRemoved": 1,
+      "runRate": 1.0827,
+      "severance": 0.1691,
+      "roles": "Financial and Investment Analysts (2); Financial Managers (1); Bookkeeping, Accounting, and Auditing Clerks (1); Human Resources Specialists (1); Lawyers (1)"
+     },
+     {
+      "setting": "Medium",
+      "text": "Also 3 accountants, an HR specialist and both trainers. Kept: 2 cost accountants, an on-site HR partner, a finance manager, compliance.",
+      "positions": 12,
+      "filled": 12,
+      "hrRemoved": 4,
+      "runRate": 1.8363,
+      "severance": 0.2751,
+      "roles": "Accountants and Auditors (3); Financial and Investment Analysts (2); Human Resources Specialists (2); Training and Development Specialists (2); Financial Managers (1); Bookkeeping, Accounting, and Auditing Clerks (1); Lawyers (1)"
+     },
+     {
+      "setting": "Full",
+      "text": "Only cost accounting and the compliance officer stay.",
+      "positions": 14,
+      "filled": 14,
+      "hrRemoved": 5,
+      "runRate": 2.2328,
+      "severance": 0.3477,
+      "roles": "Human Resources Specialists (3); Accountants and Auditors (3); Financial Managers (2); Financial and Investment Analysts (2); Training and Development Specialists (2); Bookkeeping, Accounting, and Auditing Clerks (1); Lawyers (1)"
+     }
+    ]
+   },
+   {
+    "lever": "IT infrastructure & support",
+    "company": "Add-on",
+    "what": "Help desk and infrastructure staff (device software developers are protected)",
+    "options": [
+     {
+      "setting": "Off",
+      "text": "The add-on keeps its own IT team.",
+      "positions": 0,
+      "filled": 0,
+      "hrRemoved": 0,
+      "runRate": 0.0,
+      "severance": 0.0,
+      "roles": ""
+     },
+     {
+      "setting": "Light",
+      "text": "5 of 7 help-desk roles join the platform's service desk; 2 stay on site.",
+      "positions": 5,
+      "filled": 5,
+      "hrRemoved": 0,
+      "runRate": 0.5739,
+      "severance": 0.0808,
+      "roles": "Computer User Support Specialists (5)"
+     },
+     {
+      "setting": "Medium",
+      "text": "Also network support, a systems administrator and the database administrator.",
+      "positions": 9,
+      "filled": 9,
+      "hrRemoved": 0,
+      "runRate": 1.1236,
+      "severance": 0.158,
+      "roles": "Computer User Support Specialists (5); Computer Network Support Specialists (2); Network and Computer Systems Administrators (1); Database Administrators (1)"
+     },
+     {
+      "setting": "Full",
+      "text": "Also network architects and systems analysts: the platform runs all infrastructure.",
+      "positions": 14,
+      "filled": 14,
+      "hrRemoved": 0,
+      "runRate": 2.1064,
+      "severance": 0.2962,
+      "roles": "Computer User Support Specialists (5); Computer Network Support Specialists (2); Network and Computer Systems Administrators (2); Computer Network Architects (2); Computer Systems Analysts (2); Database Administrators (1)"
+     }
+    ]
+   },
+   {
+    "lever": "Marketing & customer service",
+    "company": "Add-on",
+    "what": "Add-on marketing, communications and customer service",
+    "options": [
+     {
+      "setting": "Off",
+      "text": "Marketing and customer service stay separate.",
+      "positions": 0,
+      "filled": 0,
+      "hrRemoved": 0,
+      "runRate": 0.0,
+      "severance": 0.0,
+      "roles": ""
+     },
+     {
+      "setting": "Medium",
+      "text": "PR and 2 marketing specialists merge into platform marketing; customer service joins the platform desk. Product marketing stays.",
+      "positions": 7,
+      "filled": 7,
+      "hrRemoved": 0,
+      "runRate": 1.034,
+      "severance": 0.1629,
+      "roles": "Customer Service Representatives (3); Market Research Analysts and Marketing Specialists (2); Public Relations Managers (1); Public Relations Specialists (1)"
+     },
+     {
+      "setting": "Full",
+      "text": "Also 2 marketing managers and 2 more specialists. Device marketing runs from the platform.",
+      "positions": 11,
+      "filled": 11,
+      "hrRemoved": 0,
+      "runRate": 1.9773,
+      "severance": 0.334,
+      "roles": "Market Research Analysts and Marketing Specialists (4); Customer Service Representatives (3); Marketing Managers (2); Public Relations Managers (1); Public Relations Specialists (1)"
+     }
+    ]
+   },
+   {
+    "lever": "Business support",
+    "company": "Add-on",
+    "what": "Office, admin and internal analyst roles",
+    "options": [
+     {
+      "setting": "Off",
+      "text": "Office and admin support stay as they are.",
+      "positions": 0,
+      "filled": 0,
+      "hrRemoved": 0,
+      "runRate": 0.0,
+      "severance": 0.0,
+      "roles": ""
+     },
+     {
+      "setting": "Light",
+      "text": "Clerks, data entry and one executive assistant.",
+      "positions": 4,
+      "filled": 4,
+      "hrRemoved": 0,
+      "runRate": 0.3094,
+      "severance": 0.0436,
+      "roles": "Office Clerks, General (2); Data Entry Keyers (1); Executive Secretaries and Executive Administrative Assistants (1)"
+     },
+     {
+      "setting": "Medium",
+      "text": "Also the admin services manager, 3 management analysts, 2 business specialists and a secretary.",
+      "positions": 11,
+      "filled": 11,
+      "hrRemoved": 0,
+      "runRate": 1.6758,
+      "severance": 0.2357,
+      "roles": "Management Analysts (3); Office Clerks, General (2); Business Operations Specialists, All Other (2); Data Entry Keyers (1); Executive Secretaries and Executive Administrative Assistants (1); Administrative Services Managers (1); Secretaries and Administrative Assistants, Except Legal, Medical, and Executive (1)"
+     },
+     {
+      "setting": "Full",
+      "text": "Also 3 more analysts, 3 more specialists, an executive assistant and 2 operations managers.",
+      "positions": 20,
+      "filled": 20,
+      "hrRemoved": 0,
+      "runRate": 3.657,
+      "severance": 0.5143,
+      "roles": "Management Analysts (6); Business Operations Specialists, All Other (5); Office Clerks, General (2); Executive Secretaries and Executive Administrative Assistants (2); General and Operations Managers (2); Data Entry Keyers (1); Administrative Services Managers (1); Secretaries and Administrative Assistants, Except Legal, Medical, and Executive (1)"
+     }
+    ]
+   },
+   {
+    "lever": "Sales coverage",
+    "company": "Add-on",
+    "what": "Sellers who cover the same accounts as the platform",
+    "options": [
+     {
+      "setting": "Off",
+      "text": "Every seller stays: cross-selling needs them.",
+      "positions": 0,
+      "filled": 0,
+      "hrRemoved": 0,
+      "runRate": 0.0,
+      "severance": 0.0,
+      "roles": ""
+     },
+     {
+      "setting": "Full",
+      "text": "2 sales managers and 2 sellers on shared accounts go. Revenue risk.",
+      "positions": 4,
+      "filled": 4,
+      "hrRemoved": 0,
+      "runRate": 0.9636,
+      "severance": 0.1355,
+      "roles": "Sales Managers (2); Sales and Related Workers, All Other (1); Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel (1)"
+     }
+    ]
+   },
+   {
+    "lever": "Platform layers",
+    "company": "Platform",
+    "what": "The platform's department leaders, most with only 3 direct reports",
+    "options": [
+     {
+      "setting": "Off",
+      "text": "The org chart stays as it is.",
+      "positions": 0,
+      "filled": 0,
+      "hrRemoved": 0,
+      "runRate": 0.0,
+      "severance": 0.0,
+      "roles": ""
+     },
+     {
+      "setting": "Medium",
+      "text": "Department leaders merge in pairs: each runs 6-9 regional leaders.",
+      "positions": 19,
+      "filled": 19,
+      "hrRemoved": 2,
+      "runRate": 6.5553,
+      "severance": 1.8527,
+      "roles": "Department Leader (19)"
+     },
+     {
+      "setting": "Full",
+      "text": "Also regional leaders with only 2 reports merge in pairs.",
+      "positions": 34,
+      "filled": 33,
+      "hrRemoved": 2,
+      "runRate": 10.3036,
+      "severance": 2.8,
+      "roles": "Department Leader (19); Regional Leader (15)"
+     }
+    ]
+   }
+  ],
+  "retention": {
+   "counts": [
+    15,
+    25,
+    40
+   ],
+   "ranking": [
+    {
+     "award": 0.722974,
+     "removedAt": 3
+    },
+    {
+     "award": 0.13948,
+     "removedAt": null
+    },
+    {
+     "award": 0.13028,
+     "removedAt": 2
+    },
+    {
+     "award": 0.128404,
+     "removedAt": 3
+    },
+    {
+     "award": 0.125328,
+     "removedAt": 2
+    },
+    {
+     "award": 0.125008,
+     "removedAt": 1
+    },
+    {
+     "award": 0.124404,
+     "removedAt": 1
+    },
+    {
+     "award": 0.115224,
+     "removedAt": null
+    },
+    {
+     "award": 0.086196,
+     "removedAt": null
+    },
+    {
+     "award": 0.086196,
+     "removedAt": null
+    },
+    {
+     "award": 0.086196,
+     "removedAt": null
+    },
+    {
+     "award": 0.086196,
+     "removedAt": null
+    },
+    {
+     "award": 0.086196,
+     "removedAt": null
+    },
+    {
+     "award": 0.086196,
+     "removedAt": null
+    },
+    {
+     "award": 0.086196,
+     "removedAt": null
+    },
+    {
+     "award": 0.071708,
+     "removedAt": null
+    },
+    {
+     "award": 0.071708,
+     "removedAt": null
+    },
+    {
+     "award": 0.0674,
+     "removedAt": null
+    },
+    {
+     "award": 0.0674,
+     "removedAt": null
+    },
+    {
+     "award": 0.061928,
+     "removedAt": null
+    },
+    {
+     "award": 0.061928,
+     "removedAt": null
+    },
+    {
+     "award": 0.061928,
+     "removedAt": null
+    },
+    {
+     "award": 0.061928,
+     "removedAt": null
+    },
+    {
+     "award": 0.061928,
+     "removedAt": null
+    },
+    {
+     "award": 0.061928,
+     "removedAt": null
+    },
+    {
+     "award": 0.061928,
+     "removedAt": null
+    },
+    {
+     "award": 0.061928,
+     "removedAt": null
+    },
+    {
+     "award": 0.061928,
+     "removedAt": null
+    },
+    {
+     "award": 0.061928,
+     "removedAt": null
+    },
+    {
+     "award": 0.054484,
+     "removedAt": null
+    },
+    {
+     "award": 0.053232,
+     "removedAt": null
+    },
+    {
+     "award": 0.053232,
+     "removedAt": null
+    },
+    {
+     "award": 0.053232,
+     "removedAt": null
+    },
+    {
+     "award": 0.053232,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    },
+    {
+     "award": 0.06736,
+     "removedAt": null
+    }
+   ],
+   "leadershipOrder": [
+    "Off",
+    "Light",
+    "Medium",
+    "Full"
+   ]
+  },
+  "presets": [
+   {
+    "id": "A",
+    "settings": {
+     "Leadership": "Light",
+     "Back office": "Light",
+     "IT infrastructure & support": "Light",
+     "Marketing & customer service": "Off",
+     "Business support": "Light",
+     "Sales coverage": "Off",
+     "Platform layers": "Off"
+    },
+    "retentionCount": 15
+   },
+   {
+    "id": "B",
+    "settings": {
+     "Leadership": "Medium",
+     "Back office": "Medium",
+     "IT infrastructure & support": "Medium",
+     "Marketing & customer service": "Medium",
+     "Business support": "Medium",
+     "Sales coverage": "Off",
+     "Platform layers": "Medium"
+    },
+    "retentionCount": 25
+   },
+   {
+    "id": "C",
+    "settings": {
+     "Leadership": "Full",
+     "Back office": "Full",
+     "IT infrastructure & support": "Full",
+     "Marketing & customer service": "Full",
+     "Business support": "Full",
+     "Sales coverage": "Full",
+     "Platform layers": "Full"
+    },
+    "retentionCount": 40
+   }
+  ],
+  "spans": {
+   "Off": {
+    "deptLeader": [
+     3,
+     3
+    ],
+    "functionHead": [
+     4,
+     6
+    ]
+   },
+   "Medium": {
+    "deptLeader": [
+     6,
+     9
+    ],
+    "functionHead": [
+     2,
+     3
+    ]
+   },
+   "Full": {
+    "deptLeader": [
+     4,
+     8
+    ],
+    "functionHead": [
+     2,
+     3
+    ]
+   }
+  },
+  "otherX": 0.5,
+  "ramp": [
+   0.4,
+   0.8,
+   1.0
+  ],
+  "addonEbitda": 2.68,
+  "combinedFilled": 1505,
+  "hrFamily": 71
+ }
 }

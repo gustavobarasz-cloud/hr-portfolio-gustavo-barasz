@@ -165,3 +165,57 @@ details.numbers td.r, details.numbers th.r { text-align: right; }
   .scard dt { color: var(--slate); }
   .scard dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 }
+
+/* Scenario modeler */
+.modeler { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: start; margin-top: 2rem; }
+.modeler fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.modeler legend { padding: 0; font-weight: 600; font-size: 1rem; }
+.presets { margin-bottom: 1.5rem; }
+.presets legend { font-size: 0.9rem; color: var(--slate); font-weight: 400; margin-bottom: 0.5rem; }
+.preset-state { font-size: 0.9rem; color: var(--slate); margin: 0.5rem 0 0; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg button, .seg label { font: inherit; font-size: 0.88rem; padding: 0.45rem 0.9rem; border: 0; border-right: 1px solid var(--rule); background: transparent; color: var(--slate); cursor: pointer; position: relative; }
+.seg > :last-child { border-right: 0; }
+.seg button[aria-pressed="true"], .seg label.on { background: var(--ink); color: #fff; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg label:has(input:focus-visible), .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lever { border-top: 1px solid var(--rule) !important; padding: 1.25rem 0 !important; }
+.lever legend { display: flex; align-items: center; gap: 0.5rem; float: left; width: 100%; margin-bottom: 0.25rem; }
+.lever legend + * { clear: both; }
+.lever-co { margin-left: auto; font-weight: 400; font-size: 0.8rem; color: var(--slate); }
+.co-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.co-dot.add { background: var(--series-2); }
+.co-dot.plat { background: var(--series-1); }
+.lever-what { color: var(--slate); font-size: 0.9rem; margin: 0 0 0.75rem; }
+.lever-now { display: flex; gap: 1rem; justify-content: space-between; align-items: baseline; margin-top: 0.75rem; }
+.lever-now p { margin: 0; font-size: 0.92rem; max-width: 46ch; }
+.lever-num { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.roles { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--slate); }
+.modeler-result { position: sticky; top: 1.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 1.5rem; }
+.modeler-result .bignum { font-variant-numeric: tabular-nums; }
+.result-sub { color: var(--slate); margin: 0.35rem 0 1.25rem; font-size: 0.92rem; }
+.result-sub b { color: var(--ink); }
+.meter { position: relative; padding-top: 1.2rem; }
+.meter-track { display: flex; gap: 2px; height: 14px; background: var(--grid); border-radius: 0 4px 4px 0; overflow: hidden; }
+.meter-track span { display: block; height: 100%; transition: width 400ms cubic-bezier(.2,.7,.2,1); }
+.meter-add { background: var(--series-2); }
+.meter-plat { background: var(--series-1); border-radius: 0 4px 4px 0; }
+.meter-target { position: absolute; top: 0; bottom: -4px; border-left: 1.5px dashed var(--ink); }
+.meter-target span { position: absolute; top: -2px; left: 4px; font-size: 0.75rem; color: var(--ink); white-space: nowrap; }
+.result-list { margin: 1.25rem 0 0; }
+.result-list div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px solid var(--rule); font-size: 0.9rem; }
+.result-list dt { color: var(--slate); }
+.result-list dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.result-list dd span { font-weight: 400; color: var(--slate); }
+.flags { list-style: none; margin: 1.25rem 0 0; padding: 0; font-size: 0.88rem; }
+.flags li { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.3rem 0; }
+.flags .watch { flex: none; margin-top: 0.2rem; color: var(--ink); }
+.flags-none { font-size: 0.88rem; color: var(--slate); margin: 1.25rem 0 0; }
+.modeler-mini { display: none; }
+@media (prefers-reduced-motion: reduce) { .meter-track span { transition: none; } }
+@media (max-width: 900px) {
+  .modeler { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .modeler-result { position: static; }
+  .modeler-mini { display: block; position: sticky; bottom: 0; z-index: 2; margin: 0 -1rem; padding: 0.7rem 1rem; background: var(--ink); color: #fff; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .lever-now { flex-direction: column; gap: 0.25rem; }
+}

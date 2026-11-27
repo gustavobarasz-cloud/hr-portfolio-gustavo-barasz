@@ -1,25 +1,25 @@
-lever,company,setting,positions,filled,run_rate_musd,severance_musd,benefits_cont_musd,roles
-Leadership,Add-on,Off,0,0,0.0000,0.0000,0.0000,
-Leadership,Add-on,Light,2,2,0.8882,0.1175,0.0662,Financial Managers (1); Human Resources Managers (1)
-Leadership,Add-on,Medium,4,4,1.7985,0.2379,0.1340,Financial Managers (1); Human Resources Managers (1); Marketing Managers (1); Computer and Information Systems Managers (1)
-Leadership,Add-on,Full,6,6,2.9914,0.3958,0.2229,Financial Managers (1); Human Resources Managers (1); Marketing Managers (1); Computer and Information Systems Managers (1); Chief Executives (1); Sales Managers (1)
-Back office,Add-on,Off,0,0,0.0000,0.0000,0.0000,
-Back office,Add-on,Light,6,6,1.0827,0.0884,0.0807,"Financial and Investment Analysts (2); Financial Managers (1); Bookkeeping, Accounting, and Auditing Clerks (1); Human Resources Specialists (1); Lawyers (1)"
-Back office,Add-on,Medium,12,12,1.8363,0.1383,0.1368,"Accountants and Auditors (3); Financial and Investment Analysts (2); Human Resources Specialists (2); Training and Development Specialists (2); Financial Managers (1); Bookkeeping, Accounting, and Auditing Clerks (1); Lawyers (1)"
-Back office,Add-on,Full,14,14,2.2328,0.1814,0.1663,"Human Resources Specialists (3); Accountants and Auditors (3); Financial Managers (2); Financial and Investment Analysts (2); Training and Development Specialists (2); Bookkeeping, Accounting, and Auditing Clerks (1); Lawyers (1)"
-IT infrastructure & support,Add-on,Off,0,0,0.0000,0.0000,0.0000,
-IT infrastructure & support,Add-on,Light,5,5,0.5739,0.0380,0.0428,Computer User Support Specialists (5)
-IT infrastructure & support,Add-on,Medium,9,9,1.1236,0.0743,0.0837,Computer User Support Specialists (5); Computer Network Support Specialists (2); Network and Computer Systems Administrators (1); Database Administrators (1)
-IT infrastructure & support,Add-on,Full,14,14,2.1064,0.1393,0.1569,Computer User Support Specialists (5); Computer Network Support Specialists (2); Network and Computer Systems Administrators (2); Computer Network Architects (2); Computer Systems Analysts (2); Database Administrators (1)
-Marketing & customer service,Add-on,Off,0,0,0.0000,0.0000,0.0000,
-Marketing & customer service,Add-on,Medium,7,7,1.0340,0.0859,0.0770,Customer Service Representatives (3); Market Research Analysts and Marketing Specialists (2); Public Relations Managers (1); Public Relations Specialists (1)
-Marketing & customer service,Add-on,Full,11,11,1.9773,0.1867,0.1473,Market Research Analysts and Marketing Specialists (4); Customer Service Representatives (3); Marketing Managers (2); Public Relations Managers (1); Public Relations Specialists (1)
-Business support,Add-on,Off,0,0,0.0000,0.0000,0.0000,
-Business support,Add-on,Light,4,4,0.3094,0.0205,0.0231,"Office Clerks, General (2); Data Entry Keyers (1); Executive Secretaries and Executive Administrative Assistants (1)"
-Business support,Add-on,Medium,11,11,1.6758,0.1109,0.1248,"Management Analysts (3); Office Clerks, General (2); Business Operations Specialists, All Other (2); Data Entry Keyers (1); Executive Secretaries and Executive Administrative Assistants (1); Administrative Services Managers (1); Secretaries and Administrative Assistants, Except Legal, Medical, and Executive (1)"
-Business support,Add-on,Full,20,20,3.6570,0.2419,0.2724,"Management Analysts (6); Business Operations Specialists, All Other (5); Office Clerks, General (2); Executive Secretaries and Executive Administrative Assistants (2); General and Operations Managers (2); Data Entry Keyers (1); Administrative Services Managers (1); Secretaries and Administrative Assistants, Except Legal, Medical, and Executive (1)"
-Sales coverage,Add-on,Off,0,0,0.0000,0.0000,0.0000,
-Sales coverage,Add-on,Full,4,4,0.9636,0.0637,0.0718,"Sales Managers (2); Sales and Related Workers, All Other (1); Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel (1)"
-Platform layers,Platform,Off,0,0,0.0000,0.0000,0.0000,
-Platform layers,Platform,Medium,19,19,6.5553,1.3643,0.4884,Department Leader (19)
-Platform layers,Platform,Full,34,33,10.3036,2.0324,0.7676,Department Leader (19); Regional Leader (15)
+lever,company,setting,positions,filled,run_rate_musd,severance_musd,benefits_cont_musd,hr_removed,roles
+Leadership,Add-on,Off,0,0,0.0000,0.0000,0.0000,0,
+Leadership,Add-on,Light,2,2,0.8882,0.1175,0.0662,1,Financial Managers (1); Human Resources Managers (1)
+Leadership,Add-on,Medium,4,4,1.7985,0.2379,0.1340,1,Financial Managers (1); Human Resources Managers (1); Marketing Managers (1); Computer and Information Systems Managers (1)
+Leadership,Add-on,Full,6,6,2.9914,0.3958,0.2229,1,Financial Managers (1); Human Resources Managers (1); Marketing Managers (1); Computer and Information Systems Managers (1); Chief Executives (1); Sales Managers (1)
+Back office,Add-on,Off,0,0,0.0000,0.0000,0.0000,0,
+Back office,Add-on,Light,6,6,1.0827,0.0884,0.0807,1,"Financial and Investment Analysts (2); Financial Managers (1); Bookkeeping, Accounting, and Auditing Clerks (1); Human Resources Specialists (1); Lawyers (1)"
+Back office,Add-on,Medium,12,12,1.8363,0.1383,0.1368,4,"Accountants and Auditors (3); Financial and Investment Analysts (2); Human Resources Specialists (2); Training and Development Specialists (2); Financial Managers (1); Bookkeeping, Accounting, and Auditing Clerks (1); Lawyers (1)"
+Back office,Add-on,Full,14,14,2.2328,0.1814,0.1663,5,"Human Resources Specialists (3); Accountants and Auditors (3); Financial Managers (2); Financial and Investment Analysts (2); Training and Development Specialists (2); Bookkeeping, Accounting, and Auditing Clerks (1); Lawyers (1)"
+IT infrastructure & support,Add-on,Off,0,0,0.0000,0.0000,0.0000,0,
+IT infrastructure & support,Add-on,Light,5,5,0.5739,0.0380,0.0428,0,Computer User Support Specialists (5)
+IT infrastructure & support,Add-on,Medium,9,9,1.1236,0.0743,0.0837,0,Computer User Support Specialists (5); Computer Network Support Specialists (2); Network and Computer Systems Administrators (1); Database Administrators (1)
+IT infrastructure & support,Add-on,Full,14,14,2.1064,0.1393,0.1569,0,Computer User Support Specialists (5); Computer Network Support Specialists (2); Network and Computer Systems Administrators (2); Computer Network Architects (2); Computer Systems Analysts (2); Database Administrators (1)
+Marketing & customer service,Add-on,Off,0,0,0.0000,0.0000,0.0000,0,
+Marketing & customer service,Add-on,Medium,7,7,1.0340,0.0859,0.0770,0,Customer Service Representatives (3); Market Research Analysts and Marketing Specialists (2); Public Relations Managers (1); Public Relations Specialists (1)
+Marketing & customer service,Add-on,Full,11,11,1.9773,0.1867,0.1473,0,Market Research Analysts and Marketing Specialists (4); Customer Service Representatives (3); Marketing Managers (2); Public Relations Managers (1); Public Relations Specialists (1)
+Business support,Add-on,Off,0,0,0.0000,0.0000,0.0000,0,
+Business support,Add-on,Light,4,4,0.3094,0.0205,0.0231,0,"Office Clerks, General (2); Data Entry Keyers (1); Executive Secretaries and Executive Administrative Assistants (1)"
+Business support,Add-on,Medium,11,11,1.6758,0.1109,0.1248,0,"Management Analysts (3); Office Clerks, General (2); Business Operations Specialists, All Other (2); Data Entry Keyers (1); Executive Secretaries and Executive Administrative Assistants (1); Administrative Services Managers (1); Secretaries and Administrative Assistants, Except Legal, Medical, and Executive (1)"
+Business support,Add-on,Full,20,20,3.6570,0.2419,0.2724,0,"Management Analysts (6); Business Operations Specialists, All Other (5); Office Clerks, General (2); Executive Secretaries and Executive Administrative Assistants (2); General and Operations Managers (2); Data Entry Keyers (1); Administrative Services Managers (1); Secretaries and Administrative Assistants, Except Legal, Medical, and Executive (1)"
+Sales coverage,Add-on,Off,0,0,0.0000,0.0000,0.0000,0,
+Sales coverage,Add-on,Full,4,4,0.9636,0.0637,0.0718,0,"Sales Managers (2); Sales and Related Workers, All Other (1); Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel (1)"
+Platform layers,Platform,Off,0,0,0.0000,0.0000,0.0000,0,
+Platform layers,Platform,Medium,19,19,6.5553,1.3643,0.4884,2,Department Leader (19)
+Platform layers,Platform,Full,34,33,10.3036,2.0324,0.7676,2,Department Leader (19); Regional Leader (15)
