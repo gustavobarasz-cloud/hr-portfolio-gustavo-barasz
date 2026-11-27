@@ -53,7 +53,8 @@ export default function Playbook() {
       checks: ["Each scenario recomputed from its list of positions",
         "One-time costs tested against published ranges",
         "The modeler reproduces the model's scenarios on every build"],
-      links: [{ href: "/case/#scenarios", label: "Scenarios A, B, C" }, { href: "/case/#modeler", label: "The scenario modeler" }],
+      links: [{ href: "/case/#scenarios", label: "Scenarios A, B, C" }, { href: "/case/#modeler", label: "The scenario modeler" },
+        { href: "/downloads/Workforce_Integration_Model.xlsx", label: "The Excel model" }],
       origin: "Software built with AI and tested like accounting work: the tool is checked against the model it came from on every build.",
     },
     {
