@@ -18,6 +18,7 @@ export default function Home() {
         <p><a href="/case/">Read the case and the recommendation</a></p>
         <p><a href="/case/#modeler">Try the scenario modeler</a></p>
         <p><a href="/playbook/">See the playbook the case follows</a></p>
+        <p><a href="/deck/">Flip through the executive deck</a></p>
         <p><a href="/about/">About me, and how I work with AI</a></p>
         <p><a href="/method/">See how it was built, step by step</a></p>
       </section>

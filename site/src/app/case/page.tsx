@@ -107,7 +107,7 @@ export default function CasePage() {
           makes sense if the combined company saves {fmtM(c.target)} a year. Three integration scenarios test how much of that the
           workforce can deliver, at what one-time cost, and without cutting what the fund bought.
         </p>
-        <p><a href="#modeler">Build your own scenario</a> · <a href="/downloads/Workforce_Integration_Model.xlsx">Download the Excel model</a> · <a href="/method/">How every number here was built</a></p>
+        <p><a href="#modeler">Build your own scenario</a> · <a href="/downloads/Workforce_Integration_Model.xlsx">Download the Excel model</a> · <a href="/deck/">The deck</a> · <a href="/method/">How every number here was built</a></p>
       </section>
 
       <Block id="buys" title="Start with what the deal buys"
