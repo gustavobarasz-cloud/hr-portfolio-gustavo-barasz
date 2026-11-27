@@ -1,0 +1,530 @@
+{
+ "names": {
+  "sponsor": "Nebuchadnezzar Equity Partners",
+  "platform": "Switch & Apoc Software",
+  "addon": "Tank & Dozer Devices"
+ },
+ "sources": [
+  {
+   "name": "hrsample",
+   "what": "Public-domain sample HR database: the platform's positions, reporting tree, pay history and skills",
+   "license": "CC0"
+  },
+  {
+   "name": "BLS wage data (OEWS), May 2025",
+   "what": "Market pay by occupation, nationally and by industry; the add-on's job mix",
+   "license": "U.S. government, public domain"
+  },
+  {
+   "name": "O*NET 31.0",
+   "what": "Skill requirements for every occupation",
+   "license": "CC BY 4.0"
+  },
+  {
+   "name": "SEC 10-K filings",
+   "what": "Financials of 10 public peer companies",
+   "license": "Public records"
+  }
+ ],
+ "funnel": [
+  {
+   "label": "Positions in the source reporting tree",
+   "value": 1237
+  },
+  {
+   "label": "Filled on the snapshot date",
+   "value": 1205,
+   "aside": "32 vacant, kept and budgeted at market pay"
+  },
+  {
+   "label": "Filled, with a salary record",
+   "value": 1026,
+   "aside": "179 had no salary at all; priced at the market point"
+  },
+  {
+   "label": "Positions priced at May 2025 market pay",
+   "value": 1237
+  }
+ ],
+ "layers": [
+  {
+   "layer": 1,
+   "name": "CEO",
+   "positions": 1,
+   "medianSpan": 9.0,
+   "minSpan": 9,
+   "maxSpan": 9
+  },
+  {
+   "layer": 2,
+   "name": "Function heads",
+   "positions": 9,
+   "medianSpan": 4.0,
+   "minSpan": 4,
+   "maxSpan": 6
+  },
+  {
+   "layer": 3,
+   "name": "Department leaders",
+   "positions": 42,
+   "medianSpan": 3.0,
+   "minSpan": 3,
+   "maxSpan": 13
+  },
+  {
+   "layer": 4,
+   "name": "Regional leaders",
+   "positions": 157,
+   "medianSpan": 7.0,
+   "minSpan": 2,
+   "maxSpan": 19
+  },
+  {
+   "layer": 5,
+   "name": "Individual contributors",
+   "positions": 1028,
+   "medianSpan": null,
+   "minSpan": null,
+   "maxSpan": null
+  }
+ ],
+ "spans": [
+  {
+   "span": 2,
+   "managers": 36
+  },
+  {
+   "span": 3,
+   "managers": 48
+  },
+  {
+   "span": 4,
+   "managers": 17
+  },
+  {
+   "span": 5,
+   "managers": 9
+  },
+  {
+   "span": 6,
+   "managers": 13
+  },
+  {
+   "span": 7,
+   "managers": 23
+  },
+  {
+   "span": 8,
+   "managers": 12
+  },
+  {
+   "span": 9,
+   "managers": 11
+  },
+  {
+   "span": 10,
+   "managers": 13
+  },
+  {
+   "span": 11,
+   "managers": 9
+  },
+  {
+   "span": 12,
+   "managers": 6
+  },
+  {
+   "span": 13,
+   "managers": 4
+  },
+  {
+   "span": 14,
+   "managers": 4
+  },
+  {
+   "span": 15,
+   "managers": 3
+  },
+  {
+   "span": 19,
+   "managers": 1
+  }
+ ],
+ "crosswalk": {
+  "combinations": 62,
+  "confidence": {
+   "high": 583,
+   "medium": 562,
+   "low": 92
+  },
+  "examples": [
+   {
+    "job": "Salesperson",
+    "positions": 462,
+    "code": "41-4011 Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products"
+   },
+   {
+    "job": "Regional Leader",
+    "positions": 157,
+    "code": "7 codes, depending on function (e.g. Sales Managers)"
+   },
+   {
+    "job": "Consultant",
+    "positions": 117,
+    "code": "13-1111 Management Analysts"
+   },
+   {
+    "job": "Analyst",
+    "positions": 107,
+    "code": "6 codes, depending on function (e.g. Management Analysts)"
+   },
+   {
+    "job": "Developer",
+    "positions": 103,
+    "code": "15-1252 Software Developers"
+   },
+   {
+    "job": "Project Manager",
+    "positions": 103,
+    "code": "13-1082 Project Management Specialists"
+   },
+   {
+    "job": "Product Manager",
+    "positions": 88,
+    "code": "2 codes, depending on function (e.g. Business Operations Specialists, All Other)"
+   },
+   {
+    "job": "Department Leader",
+    "positions": 42,
+    "code": "7 codes, depending on function (e.g. Computer and Information Systems Managers)"
+   }
+  ]
+ },
+ "payfix": {
+  "levels": [
+   {
+    "level": "Professionals",
+    "headcount": 1000,
+    "samplePay": 123407.0,
+    "marketPay": 110008.5
+   },
+   {
+    "level": "Regional leaders",
+    "headcount": 153,
+    "samplePay": 284518.0,
+    "marketPay": 180460.0
+   },
+   {
+    "level": "Department leaders",
+    "headcount": 42,
+    "samplePay": 882070.0,
+    "marketPay": 229916.0
+   },
+   {
+    "level": "Function heads",
+    "headcount": 9,
+    "samplePay": 794145.0,
+    "marketPay": 302220.0
+   }
+  ],
+  "missingSalaries": 179,
+  "leaderShareSample": 0.38,
+  "leaderShareMarket": 0.26,
+  "payrollMarket": 162648490.0,
+  "ecifactor": 1.2906
+ },
+ "addon": {
+  "positions": 300,
+  "occupations": 80,
+  "families": [
+   {
+    "family": "Software & IT",
+    "addon": 87,
+    "platform": 144,
+    "overlap": true
+   },
+   {
+    "family": "Sales & Account Management",
+    "addon": 31,
+    "platform": 518,
+    "overlap": true
+   },
+   {
+    "family": "Operations & Business Support",
+    "addon": 30,
+    "platform": 63,
+    "overlap": true
+   },
+   {
+    "family": "Marketing",
+    "addon": 13,
+    "platform": 41,
+    "overlap": true
+   },
+   {
+    "family": "Finance & Accounting",
+    "addon": 11,
+    "platform": 47,
+    "overlap": true
+   },
+   {
+    "family": "Product & Program Management",
+    "addon": 7,
+    "platform": 191,
+    "overlap": true
+   },
+   {
+    "family": "Human Resources",
+    "addon": 6,
+    "platform": 65,
+    "overlap": true
+   },
+   {
+    "family": "Legal, Risk & Compliance",
+    "addon": 2,
+    "platform": 129,
+    "overlap": true
+   },
+   {
+    "family": "Executive Leadership",
+    "addon": 1,
+    "platform": 1,
+    "overlap": true
+   },
+   {
+    "family": "Manufacturing & Production",
+    "addon": 44,
+    "platform": 0,
+    "overlap": false
+   },
+   {
+    "family": "Hardware Engineering",
+    "addon": 37,
+    "platform": 0,
+    "overlap": false
+   },
+   {
+    "family": "Supply Chain & Logistics",
+    "addon": 24,
+    "platform": 0,
+    "overlap": false
+   },
+   {
+    "family": "Field Service & Maintenance",
+    "addon": 7,
+    "platform": 0,
+    "overlap": false
+   }
+  ],
+  "overlapPositions": 188,
+  "newCapabilityPositions": 112
+ },
+ "peers": {
+  "rows": [
+   {
+    "ticker": "YEXT",
+    "company": "Yext, Inc.",
+    "side": "platform",
+    "fiscalYearEnd": "2026-01-31",
+    "employees": 1120,
+    "revenue": 446.6,
+    "revenuePerEmployeeK": 398.8,
+    "grossMargin": 0.7445,
+    "coreOpMargin": 0.0996,
+    "sgaPct": 0.4436,
+    "rdPct": 0.2013
+   },
+   {
+    "ticker": "UPLD",
+    "company": "Upland Software, Inc.",
+    "side": "platform",
+    "fiscalYearEnd": "2025-12-31",
+    "employees": 760,
+    "revenue": 216.9,
+    "revenuePerEmployeeK": 285.4,
+    "grossMargin": 0.7473,
+    "coreOpMargin": 0.2006,
+    "sgaPct": 0.3785,
+    "rdPct": 0.1683
+   },
+   {
+    "ticker": "AGYS",
+    "company": "Agilysys Inc",
+    "side": "platform",
+    "fiscalYearEnd": "2026-03-31",
+    "employees": 2413,
+    "revenue": 319.3,
+    "revenuePerEmployeeK": 132.3,
+    "grossMargin": 0.6261,
+    "coreOpMargin": 0.1416,
+    "sgaPct": 0.2568,
+    "rdPct": 0.2277
+   },
+   {
+    "ticker": "RMNI",
+    "company": "Rimini Street, Inc.",
+    "side": "platform",
+    "fiscalYearEnd": "2025-12-31",
+    "employees": 1980,
+    "revenue": 421.5,
+    "revenuePerEmployeeK": 212.9,
+    "grossMargin": 0.604,
+    "coreOpMargin": 0.0783,
+    "sgaPct": 0.5257,
+    "rdPct": null
+   },
+   {
+    "ticker": "OSPN",
+    "company": "OneSpan Inc.",
+    "side": "platform",
+    "fiscalYearEnd": "2025-12-31",
+    "employees": 602,
+    "revenue": 243.2,
+    "revenuePerEmployeeK": 404.0,
+    "grossMargin": 0.7377,
+    "coreOpMargin": 0.2159,
+    "sgaPct": 0.3812,
+    "rdPct": 0.1406
+   },
+   {
+    "ticker": "LTRX",
+    "company": "Lantronix Inc",
+    "side": "addon",
+    "fiscalYearEnd": "2026-06-30",
+    "employees": 330,
+    "revenue": 120.9,
+    "revenuePerEmployeeK": 366.4,
+    "grossMargin": 0.4376,
+    "coreOpMargin": -0.0141,
+    "sgaPct": 0.306,
+    "rdPct": 0.1456
+   },
+   {
+    "ticker": "QMCO",
+    "company": "Quantum Corp",
+    "side": "addon",
+    "fiscalYearEnd": "2026-03-31",
+    "employees": 490,
+    "revenue": 279.6,
+    "revenuePerEmployeeK": 570.6,
+    "grossMargin": 0.3684,
+    "coreOpMargin": -0.0587,
+    "sgaPct": 0.343,
+    "rdPct": 0.084
+   },
+   {
+    "ticker": "DGII",
+    "company": "Digi International Inc",
+    "side": "addon",
+    "fiscalYearEnd": "2026-09-30",
+    "employees": 947,
+    "revenue": 535.2,
+    "revenuePerEmployeeK": 565.2,
+    "grossMargin": 0.6375,
+    "coreOpMargin": 0.1495,
+    "sgaPct": 0.3419,
+    "rdPct": 0.1461
+   },
+   {
+    "ticker": "TACT",
+    "company": "TransAct Technologies Inc",
+    "side": "addon",
+    "fiscalYearEnd": "2025-12-31",
+    "employees": 103,
+    "revenue": 51.5,
+    "revenuePerEmployeeK": 500.0,
+    "grossMargin": 0.4854,
+    "coreOpMargin": -0.0272,
+    "sgaPct": 0.3825,
+    "rdPct": 0.1301
+   },
+   {
+    "ticker": "OSS",
+    "company": "One Stop Systems, Inc.",
+    "side": "addon",
+    "fiscalYearEnd": "2025-12-31",
+    "employees": 57,
+    "revenue": 32.2,
+    "revenuePerEmployeeK": 564.9,
+    "grossMargin": 0.4969,
+    "coreOpMargin": -0.1056,
+    "sgaPct": 0.4348,
+    "rdPct": 0.1677
+   }
+  ],
+  "medians": {
+   "addon": {
+    "employees": 330.0,
+    "revenue": 120.9,
+    "revenuePerEmployeeK": 564.9,
+    "grossMargin": 0.4854,
+    "rdPct": 0.1456,
+    "sgaPct": 0.343,
+    "coreOpMargin": -0.0272
+   },
+   "platform": {
+    "employees": 1120.0,
+    "revenue": 319.3,
+    "revenuePerEmployeeK": 285.4,
+    "grossMargin": 0.7377,
+    "rdPct": 0.1848,
+    "sgaPct": 0.3812,
+    "coreOpMargin": 0.1416
+   }
+  },
+  "excluded": [
+   {
+    "ticker": "HCKT",
+    "company": "Hackett Group, Inc.",
+    "reason": "Consulting business model (81% billable); excluded so the software-and-services profile is not blended with consulting margins"
+   },
+   {
+    "ticker": "III",
+    "company": "Information Services Group Inc.",
+    "reason": "Consulting business model; excluded for the same reason"
+   },
+   {
+    "ticker": "CSPI",
+    "company": "CSP Inc",
+    "reason": "Mostly IT services and resale (SIC 7373); not a hardware maker"
+   }
+  ]
+ },
+ "pnl": {
+  "platform": {
+   "revenue": 343.91,
+   "costOfRevenue": 90.21,
+   "rd": 63.55,
+   "sga": 131.1,
+   "coreOperatingIncome": 59.05,
+   "da": 14.27,
+   "ebitda": 73.32,
+   "peopleCost": 231.69,
+   "peopleShareOfCost": 0.8134
+  },
+  "addon": {
+   "revenue": 169.47,
+   "costOfRevenue": 87.21,
+   "rd": 24.67,
+   "sga": 58.13,
+   "coreOperatingIncome": -0.54,
+   "da": 3.22,
+   "ebitda": 2.68,
+   "peopleCost": 52.97,
+   "peopleShareOfCost": 0.3116
+  }
+ },
+ "deal": {
+  "evToRevenue": 1.027,
+  "unaffectedEV": 174.046,
+  "premium": 0.225,
+  "price": 213.206,
+  "synergy": 13.558,
+  "multipleBefore": 79.554,
+  "multipleAfter": 13.13
+ },
+ "checks": {
+  "passed": 30,
+  "total": 30
+ }
+}
