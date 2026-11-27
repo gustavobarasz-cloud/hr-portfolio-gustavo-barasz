@@ -1,0 +1,6 @@
+ticker,side,public_float_musd,public_float_as_of,cash_musd,debt_musd,debt_note,balance_sheet_date,source,revenue_musd,enterprise_value_musd,ev_to_revenue
+LTRX,addon,184.7,2025-12-31,60.5,0.0,No debt outstanding (all debt tags 0),2026-06-30,SEC XBRL company facts (dei:EntityPublicFloat; us-gaap cash and debt at fiscal year end),120.9,124.19999999999999,1.027
+QMCO,addon,116.8,2025-09-30,15.6,144.8,Convertible notes 90.0 (noncurrent) + current debt 54.8,2026-03-31,SEC XBRL company facts,279.6,246.00000000000003,0.88
+DGII,addon,1770.0,2026-03-31,29.5,67.2,Long-term debt,2026-09-30,SEC XBRL company facts,535.2,1807.7,3.378
+TACT,addon,32.0,2025-06-30,20.4,0.0,No debt tags reported,2025-12-31,SEC XBRL company facts,51.5,11.600000000000001,0.225
+OSS,addon,75.3,2025-06-30,31.2,0.0,Debt instrument carrying amount 0,2025-12-31,SEC XBRL company facts,32.2,44.099999999999994,1.37

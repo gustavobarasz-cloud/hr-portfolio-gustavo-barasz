@@ -22,6 +22,14 @@ Method (comparable-company benchmarking)
      employee. Each cost line = revenue x peer median ratio. Because medians of
      the parts don't add up to the median of the total, core operating income
      is built from the line medians and the difference is reported.
+  6. Deal terms (Nov 27 decisions):
+     - Synergy target = 8% of add-on revenue, the midpoint of L.E.K.'s 6-10%
+       range for median acquirers.
+     - Purchase price = add-on peer median EV / revenue x add-on revenue x
+       (1 + control premium). EV = public float (10-K cover page; non-affiliate
+       market value at the end of each company's 2nd fiscal quarter) + debt -
+       cash. Control premium 22.5% = midpoint of the 10-35% range McKinsey
+       reports for acquisition premiums. Applied to EV as a simplification.
   5. People cost check: modeled base pay (steps 03-04) x benefits load from
      BLS Employer Costs for Employee Compensation, June 2025 (private industry:
      wages and salaries = 70.2% of total compensation, so the load factor is
@@ -35,6 +43,8 @@ ROOT = Path(__file__).resolve().parents[2]
 CLEAN = ROOT / "data" / "clean"
 OUT = ROOT / "data" / "outputs"
 OUT.mkdir(parents=True, exist_ok=True)
+SYNERGY_PCT_OF_TARGET_REVENUE = 0.08   # L.E.K. median-acquirer range 6-10%, midpoint
+CONTROL_PREMIUM = 0.225                # McKinsey: 10-35% premiums, midpoint
 WAGE_SHARE_OF_COMP = 0.702          # BLS ECEC, June 2025, private industry
 LOAD = 1 / WAGE_SHARE_OF_COMP
 
@@ -100,7 +110,37 @@ for name, (side, heads, base_pay) in companies.items():
 pnl = pd.DataFrame(pnl_rows)
 pnl.to_csv(OUT / "baseline_pnl.csv", index=False)
 
+# ---- Deal terms ------------------------------------------------------------------
+val = pd.read_csv(ROOT / "data/raw/sec/peer_valuation_inputs.csv")
+val = val.merge(peers[["ticker", "revenue_musd"]], on="ticker")
+val["enterprise_value_musd"] = val.public_float_musd + val.debt_musd - val.cash_musd
+val["ev_to_revenue"] = (val.enterprise_value_musd / val.revenue_musd).round(3)
+val.to_csv(OUT / "peer_valuation.csv", index=False)
+ev_rev = val.ev_to_revenue.median()
+addon_rev = pnl[(pnl.company == "Add-on") & (pnl.line == "Revenue")].value.iloc[0]
+addon_ebitda = pnl[(pnl.company == "Add-on") & (pnl.line == "EBITDA (approx.)")].value.iloc[0]
+plat_ebitda = pnl[(pnl.company == "Platform") & (pnl.line == "EBITDA (approx.)")].value.iloc[0]
+synergy = addon_rev * SYNERGY_PCT_OF_TARGET_REVENUE
+ev_unaffected = addon_rev * ev_rev
+price = ev_unaffected * (1 + CONTROL_PREMIUM)
+deal = pd.DataFrame([
+    ("Peer median EV / revenue (hardware)", ev_rev, "median of 5 peers: public float + debt - cash, / revenue"),
+    ("Add-on unaffected enterprise value ($M)", ev_unaffected, "add-on revenue x peer median"),
+    ("Control premium", CONTROL_PREMIUM, "midpoint of 10-35% (McKinsey)"),
+    ("Purchase price, enterprise value ($M)", price, "unaffected value x (1 + premium)"),
+    ("Price / add-on revenue", price / addon_rev, ""),
+    ("Price / add-on EBITDA, before synergies", price / addon_ebitda, "near-zero EBITDA makes this multiple meaningless on its own"),
+    ("Run-rate cost synergy target ($M)", synergy, "8% of add-on revenue (L.E.K. 6-10% range, midpoint)"),
+    ("Price / (add-on EBITDA + synergies)", price / (addon_ebitda + synergy), "what the sponsor is really paying for"),
+    ("Combined EBITDA before synergies ($M)", plat_ebitda + addon_ebitda, ""),
+    ("Combined EBITDA with full run-rate synergies ($M)", plat_ebitda + addon_ebitda + synergy, ""),
+], columns=["item", "value", "basis"])
+deal["value"] = deal.value.round(3)
+deal.to_csv(OUT / "deal_terms.csv", index=False)
+
 pd.set_option("display.width", 200)
+print(val[["ticker", "public_float_musd", "debt_musd", "cash_musd", "enterprise_value_musd", "revenue_musd", "ev_to_revenue"]].to_string(index=False))
+print(deal.to_string(index=False))
 print(ratios.to_string(index=False))
 print("\nPeer medians:\n", med.round(4).to_string())
 print("\nBaseline P&L ($M unless %):")

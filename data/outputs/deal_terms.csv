@@ -1,0 +1,11 @@
+item,value,basis
+Peer median EV / revenue (hardware),1.027,"median of 5 peers: public float + debt - cash, / revenue"
+Add-on unaffected enterprise value ($M),174.046,add-on revenue x peer median
+Control premium,0.225,midpoint of 10-35% (McKinsey)
+"Purchase price, enterprise value ($M)",213.206,unaffected value x (1 + premium)
+Price / add-on revenue,1.258,
+"Price / add-on EBITDA, before synergies",79.554,near-zero EBITDA makes this multiple meaningless on its own
+Run-rate cost synergy target ($M),13.558,"8% of add-on revenue (L.E.K. 6-10% range, midpoint)"
+Price / (add-on EBITDA + synergies),13.13,what the sponsor is really paying for
+Combined EBITDA before synergies ($M),76.0,
+Combined EBITDA with full run-rate synergies ($M),89.558,
