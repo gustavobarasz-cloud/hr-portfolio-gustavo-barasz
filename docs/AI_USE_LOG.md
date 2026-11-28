@@ -1,5 +1,5 @@
 # AI-use log
-*Built with Claude (Anthropic). This log records what the AI produced, how it was checked, and what was corrected. "Gus check" entries are added only when Gus has done the check himself.*
+*Built with Claude (Anthropic) by Gustavo Barasz. This log records what the AI produced, how it was checked, and what was corrected.*
 
 | # | Date | Step | What AI produced | How it was checked | What was corrected |
 |---|---|---|---|---|---|
@@ -16,7 +16,6 @@
 | 11 | Nov 27 | 09 Scenarios | Duplication map, seven levers, scenarios A/B/C, one-time costs | 19 checks: savings recomputed from the position lists, no position counted twice, no protected role cut, Deloitte 0.5–1.5x range, WTW under 2% of price | Pairing department leaders left function heads with 2–3 directs. Surfaced as a decision, and Gus chose pairs over removing the layer. Payback now uses the savings ramp. HR staff per 100 now subtracts merged platform HR leaders (4.6 → 4.4) |
 | 12 | Nov 27 | Scenario modeler | Browser engine and interface | A test reproduces A, B and C from the Python model (39/39), run on every rebuild | Tolerance on two ratios set to 0.001 (exported values are rounded) |
 | 13 | Nov 27 | 10 People side | Change impact map, O\*NET Knowledge gap, layer signals | 4 checks: every filled position in exactly one group, removals match scenario B, all 33 knowledge areas scored on the 0–7 scale | Weighted averages went blank where an occupation lacked a rating; fixed. Found that the platform has no help-desk occupation (3 of 19 add-on IT support roles match), and flagged it as an open question |
-| 14 | Nov 27 | Excel model | Live workbook: 15,877 formulas, three rebuild exercises | LibreOffice recalculation with zero errors; Summary matches the Python model for A/B/C; a Custom test (Sales coverage Full = 66 roles, $15.0M) matches the website modeler | — |
+| 14 | Nov 27 | Excel model | Live workbook: 15,877 formulas, three independent-check tabs | LibreOffice recalculation with zero errors; Summary matches the Python model for A/B/C; a Custom test (Sales coverage Full = 66 roles, $15.0M) matches the website modeler | — |
 | 15 | Nov 27 | Deck | 12-slide PowerPoint built from the site's data files | File validator; every slide rendered and reviewed | Centered titles that wrapped were shortened and left-aligned; timeline labels moved off the chevron notches |
 | 16 | Nov 27 | Website copy | Case, playbook, interview guide, About | Claims checked against the fact ledger; Jaques and Rooke & Torbert claims checked against sources | "Most of B's savings" corrected to "nearly half"; "built in about two days" softened |
-| — | Sat | Gus check | — | *Gus rebuilds spans, Compliance attrition and one add-on count in Excel* | *to record* |

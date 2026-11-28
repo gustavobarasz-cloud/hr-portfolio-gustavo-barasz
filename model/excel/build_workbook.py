@@ -2,12 +2,12 @@
 Builds the Excel model: excel/Workforce_Integration_Model.xlsx (and a copy for the website).
 
 Everything the scenarios depend on is a live formula: change a lever setting or an
-assumption and every total recalculates. Three tabs hold rebuild exercises (yellow
-cells) with a check cell that turns TRUE when the rebuilt formula matches the model.
+assumption and every total recalculates. Three tabs recompute key numbers a second
+way (spans, attrition, the add-on occupation mix) and show TRUE where they match the model.
 
 Colors follow the usual financial-model convention:
   blue text = typed input, black = formula, green = link to another sheet,
-  yellow fill = key assumption or a cell for you to fill in.
+  yellow fill = key assumption.
 
 Run from the repo root:  python3 model/excel/build_workbook.py
 Then recalculate once (LibreOffice or Excel) so previewers show values; Excel also recalculates on open.
@@ -127,7 +127,7 @@ lines = [
     ("", None),
     ("Color legend", BOLD),
     ("Blue text = typed input (from a public source or a labeled assumption).  Black = formula.  Green = link to another tab.", None),
-    ("Yellow fill = key assumption, or a cell for you to fill in.", None),
+    ("Yellow fill = key assumption.", None),
     ("", None),
     ("Tabs", BOLD),
     ("Assumptions: every rate the model uses, each with its source.", None),
@@ -136,14 +136,14 @@ lines = [
     ("Positions: every position, its loaded cost, severance, and whether each scenario removes it.", None),
     ("Retention: the ranked list of key add-on people and the retention pool per scenario.", None),
     ("Summary: the scenarios side by side, with a check against the Python model.", None),
-    ("Spans, Attrition, AddonMix: rebuild exercises (below).", None),
+    ("Spans, Attrition, AddonMix: independent checks (below).", None),
     ("Checks: everything that must be TRUE.", None),
     ("", None),
-    ("Rebuild exercises (yellow cells)", BOLD),
-    ("1. Spans: write a COUNTIF in column E that counts each manager's direct reports from the Positions tab. Row 2 shows the pattern; fill down.", None),
-    ("2. Attrition: complete average headcount and attrition rate for each group, Compliance included (19 / ((88 + 83) / 2) = 22.2%). Row 2 is an example.", None),
-    ("3. AddonMix: rebuild the Software Developers allocation in the box at the right: share of industry employment x 299, then the largest-remainder rounding.", None),
-    ("Each exercise has a check column that shows TRUE when your formula matches the model. The Checks tab counts them.", None),
+    ("Independent checks", BOLD),
+    ("1. Spans: a COUNTIF recounts each manager's direct reports from the Positions tab and compares them with the model.", None),
+    ("2. Attrition: average headcount and attrition rate recomputed for each function (Compliance: 19 / ((88 + 83) / 2) = 22.2%).", None),
+    ("3. AddonMix: the largest-remainder allocation of 299 positions recomputed from BLS industry employment, with Software Developers worked through step by step.", None),
+    ("Each check shows TRUE where the recomputed value matches the model. The Checks tab counts them.", None),
 ]
 for i, (t, f) in enumerate(lines, start=1):
     c = ws.cell(row=i, column=1, value=t)
@@ -353,22 +353,22 @@ name("PyMatch", "Summary!$E$25:$E$28")
 
 # ------------------------------------------------------------------ Spans (exercise 1)
 wsp = sheet("Spans", [10, 8, 20, 18, 16, 10])
-header(wsp, 1, ["Position", "Layer", "Function", "Span in model", "Your COUNTIF", "Match?"])
+header(wsp, 1, ["Position", "Layer", "Function", "Span in model", "COUNTIF recount", "Match?"])
 mgr = plat[plat.is_manager].sort_values(["layer", "desk_id"])
 S0, S1 = 2, 1 + len(mgr)
 for r, row in enumerate(mgr.itertuples(), start=S0):
     put(wsp, f"A{r}", str(row.desk_id), BLUE); put(wsp, f"B{r}", int(row.layer), BLUE); put(wsp, f"C{r}", row.function, BLUE)
     put(wsp, f"D{r}", int(row.span_all), BLUE, "0")
-    put(wsp, f"E{r}", f"=COUNTIF(Positions!$C${P0}:$C${P1},A{r})" if r == S0 else None, BLACK, "0", YELLOW)
+    put(wsp, f"E{r}", f"=COUNTIF(Positions!$C${P0}:$C${P1},A{r})", BLACK, "0")
     put(wsp, f"F{r}", f'=IF(E{r}="","",E{r}=D{r})')
-wsp["E1"].comment = Comment("Row 2 shows the pattern. Fill it down. COUNTIF counts how many positions list this position as their manager.", "Model")
-put(wsp, "H2", "Exercise 1: write the COUNTIF, fill down. Matches:", BOLD)
+wsp["E1"].comment = Comment("COUNTIF counts how many positions list this position as their manager.", "Model")
+put(wsp, "H2", "Recount matches the model:", BOLD)
 put(wsp, "H3", f'=COUNTIF(F{S0}:F{S1},TRUE)&" of {len(mgr)}"')
 name("Ex1Done", f"Spans!$F${S0}:$F${S1}")
 
 # ------------------------------------------------------------------ Attrition (exercise 2)
 wt = sheet("Attrition", [22, 12, 12, 13, 18, 16, 14, 10])
-header(wt, 1, ["Group", "Headcount start", "Headcount end", "Terminations", "Your average headcount", "Your attrition rate",
+header(wt, 1, ["Group", "Headcount start", "Headcount end", "Terminations", "Average headcount", "Attrition rate (recomputed)",
                "Rate in model", "Match?"])
 fn_attr = attr[attr.group_by == "function"].copy()
 fn_attr = pd.concat([fn_attr[fn_attr.group == "Finance"], fn_attr[fn_attr.group != "Finance"]])
@@ -377,11 +377,11 @@ for r, row in enumerate(fn_attr.itertuples(), start=T0):
     put(wt, f"A{r}", row.group, BLUE)
     put(wt, f"B{r}", int(row.headcount_start), BLUE); put(wt, f"C{r}", int(row.headcount_end), BLUE); put(wt, f"D{r}", float(row.terminations), BLUE, "0")
     ex = r == T0
-    put(wt, f"E{r}", f"=(B{r}+C{r})/2" if ex else None, BLACK, "0.0", YELLOW)
-    put(wt, f"F{r}", f"=D{r}/E{r}" if ex else None, BLACK, PCT, YELLOW)
+    put(wt, f"E{r}", f"=(B{r}+C{r})/2", BLACK, "0.0")
+    put(wt, f"F{r}", f"=D{r}/E{r}", BLACK, PCT)
     put(wt, f"G{r}", float(row.attrition_rate), BLUE, PCT)
     put(wt, f"H{r}", f'=IF(F{r}="","",ROUND(F{r},3)=ROUND(G{r},3))')
-put(wt, "J2", "Exercise 2: average headcount = (start + end) / 2; rate = terminations / average. Row 2 (Finance) is the example.", BOLD)
+put(wt, "J2", "Average headcount = (start + end) / 2; rate = terminations / average headcount. Matches:", BOLD)
 put(wt, "J3", f'=COUNTIF(H{T0}:H{T1},TRUE)&" of {len(fn_attr)}"')
 name("Ex2Done", f"Attrition!$H${T0}:$H${T1}")
 
@@ -408,11 +408,11 @@ for r, row in enumerate(ind.itertuples(), start=M0):
 put(wm, "M2", "Positions left after the floor", BOLD); put(wm, "N2", f"=299-SUM(F{M0}:F{M1})", BLACK, "0")
 name("Extra", "AddonMix!$N$2")
 sd_row = M0 + list(ind.OCC_CODE).index("15-1252")
-put(wm, "M4", "Exercise 3: rebuild Software Developers (15-1252)", BOLD)
+put(wm, "M4", "Worked example: Software Developers (15-1252)", BOLD)
 box = [("Industry employment", f"=C{sd_row}", "#,##0", GREEN, None), ("Total industry employment", f"=SUM(C{M0}:C{M1})", "#,##0", BLACK, None),
-       ("Your share", None, "0.00%", BLACK, YELLOW), ("Your raw allocation (share x 299)", None, "0.000", BLACK, YELLOW),
-       ("Your floor", None, "0", BLACK, YELLOW), ("Its remainder rank (given)", f"=H{sd_row}", "0", GREEN, None),
-       ("Positions left after the floor (given)", "=Extra", "0", GREEN, None), ("Your final count", None, "0", BLACK, YELLOW),
+       ("Share of industry employment", "=N5/N6", "0.00%", BLACK, None), ("Raw allocation (share x 299)", "=N7*299", "0.000", BLACK, None),
+       ("Floor", "=INT(N8)", "0", BLACK, None), ("Remainder rank", f"=H{sd_row}", "0", GREEN, None),
+       ("Positions left after the floor", "=Extra", "0", GREEN, None), ("Final count: floor + 1 if rank <= positions left", "=N9+IF(N10<=N11,1,0)", "0", BLACK, None),
        ("Count in the model", f"=J{sd_row}", "0", GREEN, None)]
 for i, (label, v, fmt, font, fill) in enumerate(box, start=5):
     put(wm, f"M{i}", label); put(wm, f"N{i}", v, font, fmt, fill)
@@ -432,9 +432,9 @@ chk = [
     ("Platform revenue matches the Python P&L ($343.9M)", "=ABS(PnL!B10-343.91)<0.05"),
     ("Add-on revenue matches the Python P&L ($169.5M)", "=ABS(PnL!C10-169.47)<0.05"),
     ("Synergy target matches ($13.56M)", "=ABS(Target-13.558)<0.01"),
-    ("Exercise 1 (Spans) rows matching", f'=COUNTIF(Ex1Done,TRUE)&" of {len(mgr)}"'),
-    ("Exercise 2 (Attrition) rows matching", f'=COUNTIF(Ex2Done,TRUE)&" of {len(fn_attr)}"'),
-    ("Exercise 3 (Software Developers) rebuilt", '=IF(Ex3Done=TRUE,"Done","Not yet")'),
+    ("Spans recount: managers matching", f'=COUNTIF(Ex1Done,TRUE)&" of {len(mgr)}"'),
+    ("Attrition recount: functions matching", f'=COUNTIF(Ex2Done,TRUE)&" of {len(fn_attr)}"'),
+    ("Worked example (Software Developers) matches", "=Ex3Done"),
 ]
 for i, (label, f) in enumerate(chk, start=4):
     put(wc, f"A{i}", label); put(wc, f"B{i}", f)

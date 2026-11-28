@@ -9,8 +9,8 @@ Personal portfolio project by Gustavo Barasz. A fictional private equity fund (N
 | The method as a reusable five-phase playbook, plus the interview guide | `/playbook/` |
 | How every number was built, step by step | `/method/` |
 | Executive deck (12 slides) | `deck/Where_the_13.6M_comes_from.pptx`, `/deck/` |
-| Excel model with live formulas and rebuild exercises | `excel/Workforce_Integration_Model.xlsx` |
-| Method and interview guide | `docs/METHOD_AND_INTERVIEW_GUIDE.md` |
+| Excel model with live formulas and independent checks | `excel/Workforce_Integration_Model.xlsx` |
+| How each step works, judgment calls and limits | `docs/METHOD.md` |
 | What AI produced and how it was checked | `docs/AI_USE_LOG.md` |
 
 **Data:** a public-domain sample HR database (hrsample, CC0), U.S. government sources (BLS OEWS May 2025, BLS ECI and ECEC, BLS Employee Tenure, O\*NET 31.0), and public peers' SEC 10-K filings. The add-on workforce is an outside-in estimate built from BLS industry staffing data. Every assumption is labeled with its source. No employer, client or personal data is used. See `data/raw/SOURCES_AND_LICENSES.md`.

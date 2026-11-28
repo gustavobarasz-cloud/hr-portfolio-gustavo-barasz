@@ -64,7 +64,7 @@ export default function MethodPage() {
           than the person sitting in it.
         </p>
         <div className="why"><b>Why it matters</b>Counting people would make the {fmtInt(d.funnel[0].value - d.funnel[1].value)} vacant seats disappear, yet each one is budget the company has already decided to spend.</div>
-        <div className="interview"><b>In one line</b>&ldquo;I analyzed positions, not headcount, so vacancies stayed visible and priced.&rdquo;</div>
+        <div className="takeaway"><b>In one line</b>Positions, not headcount: vacancies stay visible, and they are priced.</div>
       </Step>
 
       <Step n={2} title="Read the org chart" vizTitle={`${n.platform}: five layers`} vizSub="Bar width is positions; the column on the right is the median number of direct reports per manager"
@@ -92,7 +92,7 @@ export default function MethodPage() {
           Every mapping carries a confidence rating and a one-line reason, so the judgment calls are visible rather than
           buried.
         </p>
-        <div className="interview"><b>A subtle point</b>A job code with &ldquo;Manager&rdquo; in its name doesn&apos;t make someone a people manager. Here, a manager is anyone with direct reports.</div>
+        <div className="takeaway"><b>A subtle point</b>A job code with &ldquo;Manager&rdquo; in its name doesn&apos;t make someone a people manager. Here, a manager is anyone with direct reports.</div>
       </Step>
 
       <Step n={4} title="Fix the pay" vizTitle="Median pay by level, sample vs market" vizSub="May 2025 dollars"
@@ -140,7 +140,7 @@ export default function MethodPage() {
           included a $31.4M litigation recovery. The median of each group is what carries forward, so one unusual company
           can&apos;t drive the result.
         </p>
-        <div className="interview"><b>In one line</b>&ldquo;Ratios transfer between companies; dollars don&apos;t. So I used each peer group&apos;s median ratios, not their totals.&rdquo;</div>
+        <div className="takeaway"><b>In one line</b>Ratios transfer between companies; dollars don&apos;t. Each peer group contributes its median ratios, not its totals.</div>
       </Step>
 
       <Step n={7} title="From peer medians to a P&L" vizTitle="Revenue to EBITDA, $M per year"
@@ -187,7 +187,7 @@ export default function MethodPage() {
           Each script ends by recomputing its key numbers a different way. If any check fails, the run stops. The code, the
           data sources and an AI-use log are public on <a href="https://github.com/gustavobarasz-cloud/hr-portfolio-gustavo-barasz">GitHub</a>.
         </p>
-        <div className="interview"><b>In one line</b>&ldquo;I don&apos;t trust a number until it&apos;s been computed two different ways.&rdquo;</div>
+        <div className="takeaway"><b>In one line</b>No number is trusted until it has been computed two different ways.</div>
       </Step>
     </div>
   );

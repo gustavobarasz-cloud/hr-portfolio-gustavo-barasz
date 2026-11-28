@@ -66,7 +66,8 @@ export default function Playbook() {
       checks: ["Pilot measures and the result that would disprove them, written before the pilot starts",
         "Learning tracked on Kirkpatrick's four levels",
         "Day 1: every person has exactly one manager, the roster reconciles to payroll, and affected people hear before the general announcement"],
-      links: [{ href: "/playbook/interviews/", label: "The interview guide" }, { href: "/case/#people", label: "Change impact and learning" }],
+      links: [{ href: "/playbook/interviews/", label: "The interview guide" }, { href: "/case/#people", label: "Change impact and learning" },
+        { href: "/playbook/methods/", label: "Prosci's 3-Phase Process and ADKAR®, applied" }],
       origin: "More than 6,000 interpreting sessions in surgical, psychiatric and legal settings: hearing what people mean under pressure, and playing it back accurately.",
     },
   ];
@@ -78,6 +79,7 @@ export default function Playbook() {
           A five-phase method for organization design in an acquisition, from the first roster to Day 1. The case applies it to one
           deal, where scenario B reaches {fmtM(B.runRate)} of the {fmtM(c.target)} target. The method is meant to be reused.
         </p>
+        <p><a href="/playbook/methods/">Methods toolkit: Prosci, ADKAR® and the other named methods, mapped to the case</a></p>
         <ul className="principles">
           <li><b>Positions, not people.</b> Design the structure before anyone&apos;s name is in it.</li>
           <li><b>Every number traceable.</b> Each one ties to a source, and each assumption is labeled where it&apos;s used.</li>

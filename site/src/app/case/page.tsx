@@ -204,10 +204,10 @@ export default function CasePage() {
           ))}
         </div>
 
-        <div className="interview" style={{ maxWidth: "var(--measure)", marginTop: "2rem" }}>
+        <div className="takeaway" style={{ maxWidth: "var(--measure)", marginTop: "2rem" }}>
           <b>In one line</b>
-          &ldquo;B gets to the target without touching anything the fund paid for. C saves more on paper, but it cuts the sellers and a
-          quarter of the business, and that&apos;s where synergies leak back out.&rdquo;
+          B reaches the target without touching anything the fund paid for. C saves more on paper, but it cuts sellers and a quarter
+          of the business, which is where synergies leak back out.
         </div>
       </section>
 
@@ -310,7 +310,7 @@ export default function CasePage() {
             <p>
               <b>What the data shows.</b> All {sig["Department leaders outside Sales"]} department leaders outside Sales have exactly 3 direct
               reports, and all {sig["Their direct reports in total"]} of those reports are managers. The layer looks like it was built from a
-              template rather than from the work. That points toward compression. It doesn&apos;t prove it.
+              template rather than from the work. That points toward compression. It doesn&apos;t prove it. In a sample dataset like this one, that regularity is partly how the data was generated. With a real client, the same test applies to real reporting lines.
             </p>
             <p>
               <b>What only interviews can show.</b> Ask function heads and department leaders: &ldquo;What is the longest piece of work you&apos;re
